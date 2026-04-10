@@ -1,0 +1,1845 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XERONZone — Bihar Board | JEE | NEET</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #1a1a24;
+  --card: #16161f;
+  --card2: #1e1e2a;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #f0f0f8;
+  --text2: #9090a8;
+  --text3: #5a5a72;
+  --accent: #7c3aed;
+  --accent2: #a855f7;
+  --accent3: #c084fc;
+  --pink: #ec4899;
+  --cyan: #06b6d4;
+  --green: #10b981;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --blue: #3b82f6;
+  --grad1: linear-gradient(135deg, #7c3aed, #ec4899);
+  --grad2: linear-gradient(135deg, #06b6d4, #7c3aed);
+  --grad3: linear-gradient(135deg, #10b981, #06b6d4);
+  --glow: 0 0 40px rgba(124,58,237,0.3);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-lg: 24px;
+  --font: 'Sora', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+  --transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="light"] {
+  --bg: #f8f7ff;
+  --bg2: #f0eeff;
+  --bg3: #e8e4ff;
+  --card: #ffffff;
+  --card2: #f4f2ff;
+  --border: rgba(0,0,0,0.07);
+  --border2: rgba(0,0,0,0.13);
+  --text: #0f0f1a;
+  --text2: #4a4a6a;
+  --text3: #8a8aaa;
+  --glow: 0 0 40px rgba(124,58,237,0.15);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg);color:var(--text);overflow-x:hidden;transition:var(--transition);}
+::selection{background:rgba(124,58,237,0.4);color:#fff;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:99px;}
+
+/* PARTICLES BG */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.particle{position:absolute;border-radius:50%;animation:float linear infinite;}
+@keyframes float{0%{transform:translateY(100vh) rotate(0deg);opacity:0;}10%{opacity:1;}90%{opacity:1;}100%{transform:translateY(-100px) rotate(720deg);opacity:0;}}
+
+/* BLOB BACKGROUNDS */
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.12;pointer-events:none;}
+[data-theme="light"] .blob{opacity:0.18;}
+
+/* NAVBAR */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 2rem;height:70px;display:flex;align-items:center;justify-content:space-between;background:rgba(10,10,15,0.8);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);transition:var(--transition);}
+[data-theme="light"] nav{background:rgba(248,247,255,0.85);}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none;}
+.nav-logo-icon{width:38px;height:38px;background:var(--grad1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;color:#fff;box-shadow:0 4px 15px rgba(124,58,237,0.4);}
+.nav-logo-text{font-size:1.2rem;font-weight:700;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;align-items:center;gap:0.25rem;}
+.nav-links a{color:var(--text2);text-decoration:none;padding:6px 12px;border-radius:8px;font-size:0.875rem;font-weight:500;transition:var(--transition);}
+.nav-links a:hover{color:var(--text);background:var(--card2);}
+.nav-links a.active{color:var(--accent2);background:rgba(124,58,237,0.1);}
+.nav-right{display:flex;align-items:center;gap:0.75rem;}
+.theme-toggle{width:40px;height:40px;border:1px solid var(--border2);background:var(--card);border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:var(--transition);}
+.theme-toggle:hover{background:var(--card2);border-color:var(--accent);}
+.btn{padding:8px 18px;border-radius:10px;border:none;cursor:pointer;font-family:var(--font);font-weight:600;font-size:0.875rem;transition:var(--transition);}
+.btn-outline{background:transparent;border:1px solid var(--border2);color:var(--text);}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent2);}
+.btn-primary{background:var(--grad1);color:#fff;box-shadow:0 4px 15px rgba(124,58,237,0.35);}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 25px rgba(124,58,237,0.5);}
+.btn-primary:active{transform:translateY(0);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;}
+.hamburger span{width:22px;height:2px;background:var(--text);border-radius:2px;transition:var(--transition);}
+
+/* SECTIONS */
+section{position:relative;z-index:1;}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 2rem 60px;overflow:hidden;}
+.hero-inner{max-width:1100px;margin:0 auto;text-align:center;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:rgba(124,58,237,0.12);border:1px solid rgba(124,58,237,0.3);border-radius:99px;font-size:0.8rem;font-weight:600;color:var(--accent3);margin-bottom:2rem;animation:badgePulse 2s ease-in-out infinite;}
+@keyframes badgePulse{0%,100%{box-shadow:0 0 0 0 rgba(124,58,237,0.3);}50%{box-shadow:0 0 0 8px rgba(124,58,237,0);}}
+.badge-dot{width:7px;height:7px;border-radius:50%;background:var(--accent2);animation:pulse 1.5s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.85);}}
+.hero h1{font-size:clamp(2.5rem,7vw,5rem);font-weight:800;line-height:1.1;letter-spacing:-0.03em;margin-bottom:1.5rem;}
+.hero h1 .grad{background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero h1 .grad2{background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-sub{font-size:1.125rem;color:var(--text2);max-width:600px;margin:0 auto 2.5rem;line-height:1.7;}
+.hero-ctas{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:3rem;}
+.hero-ctas .btn{padding:12px 28px;font-size:1rem;border-radius:12px;}
+.hero-stats{display:flex;align-items:center;justify-content:center;gap:2rem;flex-wrap:wrap;}
+.hero-stat{text-align:center;}
+.hero-stat .num{font-size:1.75rem;font-weight:700;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-stat .lbl{font-size:0.8rem;color:var(--text3);font-weight:500;}
+.hero-divider{width:1px;height:40px;background:var(--border2);}
+
+/* SEARCH BAR */
+.search-wrap{max-width:600px;margin:2rem auto;position:relative;}
+.search-bar{width:100%;padding:14px 20px 14px 48px;background:var(--card);border:1px solid var(--border2);border-radius:14px;font-family:var(--font);font-size:1rem;color:var(--text);outline:none;transition:var(--transition);}
+.search-bar::placeholder{color:var(--text3);}
+.search-bar:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,58,237,0.15);}
+.search-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:18px;}
+.search-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);padding:6px 16px;background:var(--grad1);border:none;border-radius:9px;color:#fff;font-family:var(--font);font-size:0.85rem;font-weight:600;cursor:pointer;}
+
+/* COUNTDOWN */
+.countdown-section{padding:4rem 2rem;background:var(--bg2);}
+.countdown-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;}
+.countdown-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;position:relative;overflow:hidden;transition:var(--transition);}
+.countdown-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.countdown-card.board::before{background:var(--grad1);}
+.countdown-card.jee::before{background:var(--grad2);}
+.countdown-card.neet::before{background:var(--grad3);}
+.countdown-card:hover{transform:translateY(-4px);box-shadow:var(--glow);}
+.cc-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;}
+.cc-badge{padding:4px 12px;border-radius:99px;font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;}
+.board .cc-badge{background:rgba(124,58,237,0.15);color:var(--accent3);}
+.jee .cc-badge{background:rgba(6,182,212,0.15);color:var(--cyan);}
+.neet .cc-badge{background:rgba(16,185,129,0.15);color:var(--green);}
+.cc-title{font-size:1.1rem;font-weight:700;margin-bottom:0.5rem;}
+.cc-date{font-size:0.8rem;color:var(--text2);margin-bottom:1.25rem;}
+.timer-boxes{display:flex;gap:0.75rem;}
+.timer-box{flex:1;background:var(--bg3);border-radius:10px;padding:0.75rem 0.5rem;text-align:center;}
+.timer-num{font-size:1.5rem;font-weight:700;font-family:var(--mono);display:block;line-height:1;}
+.timer-lbl{font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-top:4px;display:block;}
+.board .timer-num{color:var(--accent2);}
+.jee .timer-num{color:var(--cyan);}
+.neet .timer-num{color:var(--green);}
+
+/* SECTION TITLES */
+.sec-head{text-align:center;margin-bottom:3rem;}
+.sec-tag{display:inline-block;padding:5px 14px;background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.25);border-radius:99px;font-size:0.75rem;font-weight:700;color:var(--accent3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:1rem;}
+.sec-head h2{font-size:clamp(1.75rem,4vw,2.75rem);font-weight:800;letter-spacing:-0.02em;margin-bottom:0.75rem;}
+.sec-head p{color:var(--text2);max-width:550px;margin:0 auto;line-height:1.7;}
+.container{max-width:1100px;margin:0 auto;padding:0 2rem;}
+.section-pad{padding:5rem 0;}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.25rem;}
+.subject-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;transition:var(--transition);cursor:pointer;position:relative;overflow:hidden;}
+.subject-card::after{content:'';position:absolute;inset:0;background:var(--grad1);opacity:0;transition:var(--transition);}
+.subject-card:hover{border-color:var(--accent);transform:translateY(-4px);box-shadow:0 12px 40px rgba(124,58,237,0.2);}
+.subject-card:hover::after{opacity:0.05;}
+.sc-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:1rem;}
+.sc-title{font-weight:700;font-size:1.05rem;margin-bottom:0.35rem;}
+.sc-sub{font-size:0.82rem;color:var(--text2);}
+.sc-stat{margin-top:1rem;font-size:0.78rem;font-weight:600;color:var(--accent3);}
+
+/* QUICK ACCESS */
+.quick-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;}
+.quick-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem 1rem;text-align:center;cursor:pointer;transition:var(--transition);}
+.quick-card:hover{border-color:var(--accent);background:var(--card2);}
+.qc-icon{font-size:28px;margin-bottom:0.6rem;}
+.qc-title{font-size:0.85rem;font-weight:600;}
+
+/* FEATURES */
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;}
+.feature-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;transition:var(--transition);}
+.feature-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.fc-top{display:flex;align-items:center;gap:12px;margin-bottom:1rem;}
+.fc-icon{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.fc-title{font-weight:700;font-size:1rem;}
+.fc-desc{font-size:0.875rem;color:var(--text2);line-height:1.65;}
+
+/* PROGRESS BARS */
+.progress-bar{height:6px;background:var(--bg3);border-radius:99px;overflow:hidden;margin-top:0.75rem;}
+.progress-fill{height:100%;border-radius:99px;background:var(--grad1);transition:width 1s ease;}
+
+/* TESTIMONIALS */
+.testimonials-scroll{display:flex;gap:1.25rem;overflow-x:auto;padding-bottom:1rem;scrollbar-width:none;}
+.testimonials-scroll::-webkit-scrollbar{display:none;}
+.testimonial-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;min-width:280px;max-width:300px;flex-shrink:0;}
+.tc-stars{color:var(--amber);font-size:14px;margin-bottom:0.75rem;letter-spacing:2px;}
+.tc-text{font-size:0.875rem;color:var(--text2);line-height:1.65;margin-bottom:1rem;}
+.tc-author{display:flex;align-items:center;gap:10px;}
+.tc-avatar{width:36px;height:36px;border-radius:50%;background:var(--grad1);display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;color:#fff;flex-shrink:0;}
+.tc-name{font-weight:600;font-size:0.875rem;}
+.tc-school{font-size:0.75rem;color:var(--text3);}
+
+/* NOTES */
+.notes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.25rem;}
+.note-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;transition:var(--transition);cursor:pointer;}
+.note-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.nc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.75rem;}
+.nc-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.nc-badge{font-size:0.7rem;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(124,58,237,0.12);color:var(--accent3);}
+.nc-title{font-weight:700;font-size:0.95rem;margin-bottom:0.35rem;}
+.nc-sub{font-size:0.8rem;color:var(--text2);margin-bottom:0.75rem;}
+.nc-meta{display:flex;align-items:center;justify-content:space-between;font-size:0.75rem;color:var(--text3);}
+.nc-dl{display:flex;align-items:center;gap:4px;color:var(--accent3);font-weight:600;cursor:pointer;}
+
+/* MOCK TEST */
+.test-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;transition:var(--transition);}
+.test-card:hover{border-color:var(--cyan);box-shadow:0 8px 30px rgba(6,182,212,0.15);}
+.test-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;}
+.test-difficulty{padding:4px 10px;border-radius:99px;font-size:0.72rem;font-weight:700;}
+.diff-easy{background:rgba(16,185,129,0.12);color:var(--green);}
+.diff-med{background:rgba(245,158,11,0.12);color:var(--amber);}
+.diff-hard{background:rgba(239,68,68,0.12);color:var(--red);}
+.test-title{font-weight:700;font-size:1.05rem;margin-bottom:0.35rem;}
+.test-meta{font-size:0.8rem;color:var(--text2);display:flex;gap:1rem;margin-bottom:1.25rem;flex-wrap:wrap;}
+.test-meta span{display:flex;align-items:center;gap:4px;}
+.test-start{display:block;width:100%;padding:10px;background:var(--grad2);border:none;border-radius:10px;color:#fff;font-family:var(--font);font-weight:700;font-size:0.9rem;cursor:pointer;transition:var(--transition);}
+.test-start:hover{opacity:0.9;transform:translateY(-2px);}
+
+/* QUIZ MODE */
+.quiz-modal{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:1rem;}
+.quiz-box{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius-lg);max-width:680px;width:100%;max-height:90vh;overflow-y:auto;padding:2rem;}
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.75rem;}
+.quiz-title{font-size:1.2rem;font-weight:800;}
+.quiz-close{width:36px;height:36px;border-radius:9px;background:var(--bg3);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--text2);}
+.quiz-timer{background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:10px;padding:8px 16px;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;color:var(--red);}
+.quiz-progress-bar{height:4px;background:var(--bg3);border-radius:99px;margin-bottom:1.75rem;overflow:hidden;}
+.quiz-progress-fill{height:100%;background:var(--grad1);border-radius:99px;transition:width 0.3s;}
+.question-num{font-size:0.8rem;color:var(--text3);margin-bottom:0.5rem;}
+.question-text{font-size:1.05rem;font-weight:600;line-height:1.5;margin-bottom:1.5rem;}
+.options{display:flex;flex-direction:column;gap:0.75rem;margin-bottom:1.75rem;}
+.option{padding:12px 16px;background:var(--bg3);border:1.5px solid var(--border);border-radius:11px;cursor:pointer;font-size:0.9rem;transition:var(--transition);display:flex;align-items:center;gap:10px;}
+.option:hover{border-color:var(--accent);background:rgba(124,58,237,0.08);}
+.option.selected{border-color:var(--accent);background:rgba(124,58,237,0.12);}
+.option.correct{border-color:var(--green);background:rgba(16,185,129,0.1);color:var(--green);}
+.option.wrong{border-color:var(--red);background:rgba(239,68,68,0.1);color:var(--red);}
+.opt-label{width:28px;height:28px;border-radius:7px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:700;flex-shrink:0;}
+.quiz-nav{display:flex;gap:1rem;}
+.quiz-nav .btn{flex:1;padding:12px;}
+
+/* PLANNER */
+.planner-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.planner-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;}
+.planner-title{font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:8px;}
+.task-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:0.875rem;}
+.task-item:last-child{border-bottom:none;}
+.task-check{width:20px;height:20px;border-radius:6px;border:2px solid var(--border2);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--transition);}
+.task-check.done{background:var(--grad1);border-color:transparent;color:#fff;}
+.task-text{flex:1;}
+.task-text.done{text-decoration:line-through;color:var(--text3);}
+
+/* POMODORO */
+.pomodoro{text-align:center;padding:2rem 0;}
+.pom-circle{width:180px;height:180px;border-radius:50%;border:4px solid var(--border2);margin:0 auto 1.5rem;display:flex;align-items:center;justify-content:center;position:relative;background:var(--bg3);}
+.pom-time{font-size:2.5rem;font-weight:700;font-family:var(--mono);}
+.pom-label{font-size:0.75rem;color:var(--text3);}
+.pom-ring{position:absolute;inset:-4px;border-radius:50%;border:4px solid transparent;border-top-color:var(--accent);animation:spin 1s linear infinite;}
+.pom-ring.paused{animation-play-state:paused;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.pom-controls{display:flex;gap:0.75rem;justify-content:center;}
+.pom-btn{width:44px;height:44px;border-radius:11px;background:var(--card2);border:1px solid var(--border2);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:var(--transition);}
+.pom-btn:hover{background:rgba(124,58,237,0.15);border-color:var(--accent);}
+.pom-btn.primary{background:var(--grad1);border-color:transparent;color:#fff;}
+
+/* DASHBOARD */
+.dash-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.25rem;}
+.dash-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;}
+.dash-num{font-size:2rem;font-weight:800;font-family:var(--mono);}
+.dash-label{font-size:0.8rem;color:var(--text2);margin-top:2px;}
+.dash-change{font-size:0.75rem;font-weight:600;display:flex;align-items:center;gap:3px;margin-top:0.5rem;}
+.up{color:var(--green);}
+.down{color:var(--red);}
+.streak-card{grid-column:span 2;background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(236,72,153,0.15));border-color:rgba(124,58,237,0.3);}
+.streak-num{font-size:3rem;font-weight:800;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.streak-dots{display:flex;gap:4px;margin-top:0.75rem;flex-wrap:wrap;}
+.streak-dot{width:20px;height:20px;border-radius:4px;}
+.sd-done{background:var(--grad1);}
+.sd-empty{background:var(--bg3);}
+
+/* LEADERBOARD */
+.lb-item{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bg3);border-radius:10px;margin-bottom:0.75rem;transition:var(--transition);}
+.lb-item:hover{background:var(--card2);}
+.lb-rank{font-size:0.875rem;font-weight:700;font-family:var(--mono);width:28px;text-align:center;}
+.lb-rank.gold{color:#fbbf24;}
+.lb-rank.silver{color:#94a3b8;}
+.lb-rank.bronze{color:#cd7f32;}
+.lb-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;color:#fff;flex-shrink:0;}
+.lb-info{flex:1;}
+.lb-name{font-weight:600;font-size:0.9rem;}
+.lb-school{font-size:0.75rem;color:var(--text3);}
+.lb-score{font-weight:700;font-family:var(--mono);font-size:0.95rem;color:var(--accent3);}
+
+/* MOTIVATIONAL QUOTE */
+.quote-section{padding:5rem 2rem;background:var(--bg2);text-align:center;position:relative;overflow:hidden;}
+.quote-text{font-size:clamp(1.25rem,3vw,2rem);font-weight:700;max-width:700px;margin:0 auto 1rem;line-height:1.4;letter-spacing:-0.01em;}
+.quote-author{color:var(--text3);font-size:0.9rem;}
+.quote-nav{display:flex;justify-content:center;gap:0.5rem;margin-top:1.5rem;}
+.q-dot{width:8px;height:8px;border-radius:50%;background:var(--border2);cursor:pointer;transition:var(--transition);}
+.q-dot.active{background:var(--accent2);width:24px;border-radius:4px;}
+
+/* BLOG */
+.blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;}
+.blog-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:var(--transition);cursor:pointer;}
+.blog-card:hover{transform:translateY(-4px);border-color:var(--accent);}
+.blog-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:3rem;}
+.blog-body{padding:1.25rem;}
+.blog-tag{font-size:0.72rem;font-weight:700;color:var(--accent3);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem;}
+.blog-title{font-weight:700;font-size:1rem;line-height:1.4;margin-bottom:0.75rem;}
+.blog-meta{font-size:0.78rem;color:var(--text3);display:flex;gap:0.75rem;}
+
+/* DOUBT SECTION */
+.doubt-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;margin-bottom:1rem;}
+.dc-header{display:flex;align-items:flex-start;gap:12px;margin-bottom:1rem;}
+.dc-avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.85rem;font-weight:700;color:#fff;flex-shrink:0;}
+.dc-info .dc-name{font-weight:600;font-size:0.9rem;}
+.dc-info .dc-time{font-size:0.75rem;color:var(--text3);}
+.dc-question{font-size:0.9rem;line-height:1.6;color:var(--text2);margin-bottom:1rem;}
+.dc-actions{display:flex;gap:0.75rem;flex-wrap:wrap;}
+.dc-btn{padding:6px 14px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);font-size:0.78rem;font-weight:600;cursor:pointer;color:var(--text2);transition:var(--transition);display:flex;align-items:center;gap:5px;}
+.dc-btn:hover{border-color:var(--accent);color:var(--accent2);}
+.dc-resolved{color:var(--green);border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.08);}
+
+/* NEWSLETTER */
+.newsletter{padding:5rem 2rem;background:linear-gradient(135deg,rgba(124,58,237,0.08),rgba(6,182,212,0.08));border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.nl-inner{max-width:520px;margin:0 auto;text-align:center;}
+.nl-title{font-size:clamp(1.5rem,3vw,2rem);font-weight:800;margin-bottom:0.75rem;}
+.nl-sub{color:var(--text2);margin-bottom:1.75rem;font-size:0.95rem;}
+.nl-form{display:flex;gap:0.75rem;max-width:420px;margin:0 auto;flex-wrap:wrap;}
+.nl-input{flex:1;min-width:200px;padding:12px 16px;background:var(--card);border:1px solid var(--border2);border-radius:12px;font-family:var(--font);font-size:0.9rem;color:var(--text);outline:none;transition:var(--transition);}
+.nl-input:focus{border-color:var(--accent);}
+.nl-submit{padding:12px 22px;background:var(--grad1);border:none;border-radius:12px;color:#fff;font-family:var(--font);font-weight:700;cursor:pointer;white-space:nowrap;}
+
+/* TOPPERS */
+.toppers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.25rem;}
+.topper-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;text-align:center;transition:var(--transition);cursor:pointer;}
+.topper-card:hover{transform:translateY(-4px);border-color:var(--amber);box-shadow:0 8px 30px rgba(245,158,11,0.15);}
+.topper-avatar{width:64px;height:64px;border-radius:50%;background:var(--grad1);display:flex;align-items:center;justify-content:center;font-size:1.4rem;font-weight:700;color:#fff;margin:0 auto 0.75rem;border:3px solid rgba(245,158,11,0.4);}
+.topper-name{font-weight:700;font-size:0.95rem;margin-bottom:0.25rem;}
+.topper-score{font-size:0.8rem;color:var(--text2);margin-bottom:0.5rem;}
+.topper-rank{font-size:0.75rem;font-weight:700;color:var(--amber);}
+
+/* FORMULA CARDS */
+.formula-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;}
+.formula-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem;transition:var(--transition);}
+.formula-card:hover{border-color:var(--cyan);}
+.formula-name{font-size:0.8rem;color:var(--text3);margin-bottom:0.35rem;}
+.formula-eq{font-family:var(--mono);font-size:1.05rem;font-weight:500;color:var(--cyan);margin-bottom:0.35rem;}
+.formula-desc{font-size:0.8rem;color:var(--text2);}
+
+/* CHATBOT */
+.chatbot-fab{position:fixed;bottom:2rem;right:2rem;z-index:900;width:58px;height:58px;border-radius:50%;background:var(--grad1);border:none;cursor:pointer;font-size:24px;box-shadow:0 8px 30px rgba(124,58,237,0.5);transition:var(--transition);display:flex;align-items:center;justify-content:center;}
+.chatbot-fab:hover{transform:scale(1.1);box-shadow:0 12px 40px rgba(124,58,237,0.6);}
+.chatbot-panel{position:fixed;bottom:5.5rem;right:2rem;z-index:900;width:340px;max-height:480px;background:var(--card);border:1px solid var(--border2);border-radius:var(--radius-lg);display:none;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.4);}
+.chatbot-panel.open{display:flex;}
+.chat-header{padding:1rem 1.25rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.chat-ai-dot{width:10px;height:10px;border-radius:50%;background:var(--green);animation:pulse 1.5s ease-in-out infinite;}
+.chat-title{font-weight:700;font-size:0.95rem;flex:1;}
+.chat-close{cursor:pointer;color:var(--text3);font-size:20px;}
+.chat-msgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:0.75rem;}
+.chat-bubble{max-width:82%;padding:10px 14px;border-radius:14px;font-size:0.875rem;line-height:1.5;}
+.chat-bubble.ai{background:var(--bg3);border-bottom-left-radius:4px;align-self:flex-start;}
+.chat-bubble.user{background:var(--grad1);color:#fff;border-bottom-right-radius:4px;align-self:flex-end;}
+.chat-input-row{padding:0.75rem;border-top:1px solid var(--border);display:flex;gap:0.5rem;}
+.chat-input{flex:1;padding:8px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;font-family:var(--font);font-size:0.85rem;color:var(--text);outline:none;}
+.chat-input:focus{border-color:var(--accent);}
+.chat-send{width:36px;height:36px;background:var(--grad1);border:none;border-radius:9px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;}
+
+/* CONFETTI */
+@keyframes confettiFall{to{transform:translateY(100vh) rotate(720deg);opacity:0;}}
+
+/* ACHIEVEMENT BADGE */
+.badge-popup{position:fixed;bottom:7rem;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--amber);border-radius:var(--radius);padding:1rem 1.5rem;z-index:1000;display:flex;align-items:center;gap:12px;box-shadow:0 8px 40px rgba(245,158,11,0.3);animation:slideUp 0.5s ease;display:none;}
+@keyframes slideUp{from{transform:translateX(-50%) translateY(20px);opacity:0;}to{transform:translateX(-50%) translateY(0);opacity:1;}}
+
+/* TABS */
+.tabs{display:flex;gap:0.5rem;margin-bottom:2rem;flex-wrap:wrap;}
+.tab{padding:8px 16px;border-radius:9px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-family:var(--font);font-size:0.875rem;font-weight:600;transition:var(--transition);}
+.tab:hover{border-color:var(--accent);color:var(--text);}
+.tab.active{background:rgba(124,58,237,0.12);border-color:rgba(124,58,237,0.4);color:var(--accent3);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* FILTER TAGS */
+.filter-tags{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.filter-tag{padding:5px 14px;border-radius:99px;border:1px solid var(--border);font-size:0.78rem;font-weight:600;cursor:pointer;transition:var(--transition);color:var(--text2);}
+.filter-tag:hover,.filter-tag.active{border-color:var(--accent);color:var(--accent3);background:rgba(124,58,237,0.1);}
+
+/* HEATMAP */
+.heatmap{display:grid;grid-template-columns:repeat(52,1fr);gap:3px;margin-top:1rem;}
+.hm-cell{height:12px;border-radius:2px;background:var(--bg3);}
+.hm-0{opacity:0.15;}
+.hm-1{background:rgba(124,58,237,0.3);}
+.hm-2{background:rgba(124,58,237,0.55);}
+.hm-3{background:rgba(124,58,237,0.8);}
+.hm-4{background:var(--accent2);}
+
+/* EXAM ROADMAP */
+.roadmap{position:relative;padding:2rem 0;}
+.roadmap::before{content:'';position:absolute;left:50%;transform:translateX(-50%);top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--cyan));}
+.rm-item{display:flex;align-items:center;margin-bottom:2rem;position:relative;}
+.rm-item:nth-child(odd){flex-direction:row-reverse;}
+.rm-item:nth-child(odd) .rm-content{text-align:right;margin-right:2.5rem;margin-left:0;}
+.rm-content{flex:1;margin-left:2.5rem;}
+.rm-dot{width:16px;height:16px;border-radius:50%;background:var(--grad1);border:3px solid var(--bg);flex-shrink:0;position:relative;z-index:1;box-shadow:0 0 20px rgba(124,58,237,0.6);}
+.rm-title{font-weight:700;font-size:0.95rem;margin-bottom:0.25rem;}
+.rm-date{font-size:0.78rem;color:var(--text3);}
+
+/* RANK PREDICTOR */
+.rank-pred{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;}
+.rank-input-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem;}
+.form-group label{display:block;font-size:0.8rem;color:var(--text2);margin-bottom:0.4rem;font-weight:600;}
+.form-group input,
+.form-group select{width:100%;padding:10px 14px;background:var(--bg3);border:1px solid var(--border2);border-radius:10px;font-family:var(--font);font-size:0.9rem;color:var(--text);outline:none;transition:var(--transition);}
+.form-group input:focus,
+.form-group select:focus{border-color:var(--accent);}
+.rank-result{background:var(--bg3);border-radius:12px;padding:1.25rem;text-align:center;margin-top:1.25rem;display:none;}
+.rank-result-num{font-size:2.5rem;font-weight:800;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:var(--mono);}
+.rank-result-label{font-size:0.85rem;color:var(--text2);}
+
+/* PYQ */
+.pyq-filters{display:flex;gap:0.75rem;margin-bottom:1.5rem;flex-wrap:wrap;}
+.pyq-select{padding:8px 14px;background:var(--card);border:1px solid var(--border2);border-radius:10px;font-family:var(--font);font-size:0.875rem;color:var(--text);outline:none;cursor:pointer;}
+.pyq-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem;margin-bottom:0.75rem;transition:var(--transition);}
+.pyq-card:hover{border-color:var(--accent);}
+.pyq-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:0.5rem;gap:10px;}
+.pyq-q{font-size:0.9rem;line-height:1.55;font-weight:500;flex:1;}
+.pyq-year{font-size:0.72rem;font-weight:700;padding:3px 10px;border-radius:99px;background:rgba(6,182,212,0.1);color:var(--cyan);white-space:nowrap;}
+.pyq-actions{display:flex;gap:0.5rem;margin-top:0.75rem;}
+.pyq-btn{padding:5px 12px;border-radius:7px;background:var(--bg3);border:1px solid var(--border);font-size:0.75rem;font-weight:600;cursor:pointer;color:var(--text2);transition:var(--transition);}
+.pyq-btn:hover{border-color:var(--accent);color:var(--accent2);}
+
+/* FLASHCARDS */
+.flashcard-wrap{perspective:1000px;height:220px;cursor:pointer;margin-bottom:1.5rem;}
+.flashcard{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform 0.6s cubic-bezier(0.4,0.2,0.2,1);}
+.flashcard.flipped{transform:rotateY(180deg);}
+.fc-face{position:absolute;inset:0;border-radius:var(--radius);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;padding:2rem;text-align:center;backface-visibility:hidden;}
+.fc-front{background:linear-gradient(135deg,rgba(124,58,237,0.1),rgba(236,72,153,0.1));border-color:rgba(124,58,237,0.3);}
+.fc-back{background:linear-gradient(135deg,rgba(6,182,212,0.1),rgba(16,185,129,0.1));border-color:rgba(6,182,212,0.3);transform:rotateY(180deg);}
+.fc-face-q{font-size:1rem;font-weight:600;line-height:1.5;}
+.fc-face-a{font-size:0.95rem;color:var(--cyan);font-weight:600;}
+.fc-hint{text-align:center;font-size:0.78rem;color:var(--text3);margin-top:-1rem;margin-bottom:1.25rem;}
+.fc-controls{display:flex;gap:0.75rem;justify-content:center;}
+
+/* FORUM */
+.forum-item{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1.25rem;margin-bottom:0.75rem;transition:var(--transition);cursor:pointer;}
+.forum-item:hover{border-color:var(--accent);}
+.fi-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:0.5rem;}
+.fi-title{font-weight:700;font-size:0.95rem;flex:1;}
+.fi-badge{font-size:0.7rem;padding:3px 9px;border-radius:99px;font-weight:700;white-space:nowrap;}
+.fi-meta{font-size:0.78rem;color:var(--text3);display:flex;gap:1rem;}
+.fi-stat{display:flex;align-items:center;gap:4px;}
+
+/* PROFILE */
+.profile-header{background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(236,72,153,0.08));border:1px solid var(--border);border-radius:var(--radius-lg);padding:2rem;margin-bottom:1.5rem;display:flex;align-items:center;gap:1.5rem;}
+.profile-avatar{width:80px;height:80px;border-radius:50%;background:var(--grad1);display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:700;color:#fff;border:3px solid rgba(124,58,237,0.4);flex-shrink:0;}
+.profile-info .name{font-size:1.35rem;font-weight:800;}
+.profile-info .email{font-size:0.85rem;color:var(--text2);margin:2px 0;}
+.profile-badges{display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.5rem;}
+.badge-pill{padding:4px 12px;border-radius:99px;font-size:0.72rem;font-weight:700;}
+
+/* ABOUT */
+.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1.25rem;}
+.team-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center;transition:var(--transition);}
+.team-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+.team-avatar{width:60px;height:60px;border-radius:50%;background:var(--grad1);display:flex;align-items:center;justify-content:center;font-size:1.25rem;font-weight:700;color:#fff;margin:0 auto 0.75rem;}
+.team-name{font-weight:700;font-size:0.9rem;}
+.team-role{font-size:0.78rem;color:var(--text3);margin-top:2px;}
+
+/* LOGIN */
+.auth-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.8);backdrop-filter:blur(12px);display:none;align-items:center;justify-content:center;}
+.auth-box{background:var(--card);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:2.5rem;width:100%;max-width:420px;margin:1rem;}
+.auth-title{font-size:1.5rem;font-weight:800;margin-bottom:0.5rem;}
+.auth-sub{font-size:0.875rem;color:var(--text2);margin-bottom:1.75rem;}
+.auth-tabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:1.75rem;}
+.auth-tab{flex:1;padding:10px;font-family:var(--font);font-size:0.9rem;font-weight:600;background:transparent;border:none;cursor:pointer;color:var(--text3);border-bottom:2px solid transparent;margin-bottom:-1px;transition:var(--transition);}
+.auth-tab.active{color:var(--accent2);border-bottom-color:var(--accent);}
+.auth-form{display:flex;flex-direction:column;gap:1rem;}
+.auth-input{width:100%;padding:12px 16px;background:var(--bg3);border:1px solid var(--border2);border-radius:12px;font-family:var(--font);font-size:0.9rem;color:var(--text);outline:none;transition:var(--transition);}
+.auth-input:focus{border-color:var(--accent);}
+.auth-submit{padding:13px;background:var(--grad1);border:none;border-radius:12px;color:#fff;font-family:var(--font);font-weight:700;font-size:1rem;cursor:pointer;transition:var(--transition);}
+.auth-submit:hover{opacity:0.9;transform:translateY(-1px);}
+.auth-divider{text-align:center;color:var(--text3);font-size:0.85rem;position:relative;}
+.auth-divider::before{content:'';position:absolute;left:0;top:50%;height:1px;width:40%;background:var(--border);}
+.auth-divider::after{content:'';position:absolute;right:0;top:50%;height:1px;width:40%;background:var(--border);}
+.social-btns{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;}
+.social-btn{padding:10px;border-radius:10px;border:1px solid var(--border2);background:var(--bg3);cursor:pointer;font-family:var(--font);font-size:0.85rem;font-weight:600;color:var(--text);transition:var(--transition);display:flex;align-items:center;justify-content:center;gap:6px;}
+.social-btn:hover{border-color:var(--accent);}
+.auth-close{position:absolute;top:1rem;right:1rem;width:36px;height:36px;border-radius:9px;background:var(--bg3);border:1px solid var(--border);cursor:pointer;font-size:20px;display:flex;align-items:center;justify-content:center;color:var(--text2);}
+.auth-box{position:relative;}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:4rem 2rem 2rem;}
+.footer-grid{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2rem;margin-bottom:3rem;}
+.footer-brand .desc{font-size:0.875rem;color:var(--text2);margin-top:0.75rem;line-height:1.65;max-width:260px;}
+.footer-col h4{font-weight:700;font-size:0.9rem;margin-bottom:1rem;}
+.footer-col a{display:block;color:var(--text3);text-decoration:none;font-size:0.85rem;margin-bottom:0.5rem;transition:var(--transition);}
+.footer-col a:hover{color:var(--accent3);}
+.footer-bottom{max-width:1100px;margin:0 auto;border-top:1px solid var(--border);padding-top:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;}
+.footer-bottom p{font-size:0.82rem;color:var(--text3);}
+.social-links{display:flex;gap:0.75rem;}
+.social-link{width:36px;height:36px;border-radius:9px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer;transition:var(--transition);}
+.social-link:hover{background:rgba(124,58,237,0.15);border-color:var(--accent);}
+
+/* PAGE SECTIONS (hidden/shown via nav) */
+.page{display:none;padding-top:70px;}
+.page.active{display:block;}
+#home.active{display:block;}
+
+/* READINESS METER */
+.readiness-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;margin-bottom:1.5rem;}
+.readiness-gauge{position:relative;width:160px;height:80px;margin:0 auto 1rem;overflow:hidden;}
+.gauge-bg{width:160px;height:160px;border-radius:50%;border:12px solid var(--bg3);position:absolute;top:0;clip-path:inset(0 0 50% 0);}
+.gauge-fill{width:160px;height:160px;border-radius:50%;border:12px solid transparent;border-top-color:var(--accent);border-right-color:var(--accent);position:absolute;top:0;clip-path:inset(0 0 50% 0);transform-origin:center 100%;animation:gaugeAnim 2s ease forwards;}
+@keyframes gaugeAnim{from{transform:rotate(-180deg);}to{transform:rotate(-50deg);}}
+.gauge-num{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-size:1.5rem;font-weight:800;font-family:var(--mono);background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease,transform 0.6s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* NOTIFICATION BELL */
+.notif-dot{position:absolute;top:0;right:0;width:8px;height:8px;background:var(--red);border-radius:50%;border:2px solid var(--bg);}
+.notif-btn{position:relative;width:40px;height:40px;border:1px solid var(--border2);background:var(--card);border-radius:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:18px;transition:var(--transition);}
+.notif-btn:hover{background:var(--card2);}
+
+/* DARK READING MODE */
+.dark-read-modal{display:none;position:fixed;inset:0;z-index:9990;background:#000;padding:100px 2rem 2rem;overflow-y:auto;}
+.dark-read-modal.open{display:block;}
+.dark-read-content{max-width:700px;margin:0 auto;font-size:1.1rem;line-height:1.9;color:#e8e8f0;}
+
+/* MOBILE NAV DRAWER */
+.mobile-nav{position:fixed;top:70px;left:0;right:0;bottom:0;z-index:999;background:var(--bg);padding:1.5rem;display:none;flex-direction:column;gap:0.5rem;overflow-y:auto;}
+.mobile-nav.open{display:flex;}
+.mobile-nav a{color:var(--text);text-decoration:none;padding:12px 16px;border-radius:10px;font-weight:600;font-size:1rem;transition:var(--transition);border:1px solid transparent;}
+.mobile-nav a:hover{background:var(--card2);border-color:var(--border);}
+
+/* SKELETON LOADING */
+@keyframes skeleton{0%{opacity:0.4;}50%{opacity:0.8;}100%{opacity:0.4;}}
+.skeleton{background:var(--bg3);border-radius:8px;animation:skeleton 1.5s ease-in-out infinite;}
+
+/* MISC */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:99px;font-size:0.75rem;font-weight:600;border:1px solid var(--border);}
+.section-sep{height:1px;background:var(--border);margin:0;}
+
+@media(max-width:900px){
+  .footer-grid{grid-template-columns:1fr 1fr;}
+  .planner-grid{grid-template-columns:1fr;}
+  .dash-grid{grid-template-columns:1fr 1fr;}
+  .streak-card{grid-column:span 2;}
+  .roadmap::before{left:1.5rem;}
+  .rm-item,.rm-item:nth-child(odd){flex-direction:row;}
+  .rm-item:nth-child(odd) .rm-content{text-align:left;margin-right:0;margin-left:2.5rem;}
+  .rm-content{margin-left:2.5rem;}
+}
+@media(max-width:768px){
+  .nav-links,.nav-right .btn-outline{display:none;}
+  .hamburger{display:flex;}
+  .rank-input-row{grid-template-columns:1fr;}
+  .dash-grid{grid-template-columns:1fr;}
+  .streak-card{grid-column:span 1;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+@media(max-width:480px){
+  .hero h1{font-size:2rem;}
+  .quiz-box{padding:1.25rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- ANIMATED PARTICLES -->
+<div id="particles"></div>
+
+<!-- BLOB BACKGROUNDS -->
+<div class="blob" style="width:600px;height:600px;background:#7c3aed;top:-200px;right:-200px;animation:blobMove1 15s ease-in-out infinite alternate;"></div>
+<div class="blob" style="width:400px;height:400px;background:#06b6d4;bottom:10%;left:-150px;animation:blobMove2 12s ease-in-out infinite alternate;"></div>
+<style>
+@keyframes blobMove1{0%{transform:translate(0,0) scale(1);}100%{transform:translate(-80px,60px) scale(1.15);}}
+@keyframes blobMove2{0%{transform:translate(0,0) scale(1);}100%{transform:translate(60px,-80px) scale(1.1);}}
+</style>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-logo" href="#" onclick="showPage('home')">
+    <div class="nav-logo-icon">SZ</div>
+    <span class="nav-logo-text">StudyZone</span>
+  </a>
+  <div class="nav-links">
+    <a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a>
+    <a href="#" onclick="showPage('subjects')" id="nav-subjects">Courses</a>
+    <a href="#" onclick="showPage('notes')" id="nav-notes">Notes</a>
+    <a href="#" onclick="showPage('pyq')" id="nav-pyq">PYQ</a>
+    <a href="#" onclick="showPage('tests')" id="nav-tests">Mock Tests</a>
+    <a href="#" onclick="showPage('planner')" id="nav-planner">Planner</a>
+    <a href="#" onclick="showPage('community')" id="nav-community">Community</a>
+    <a href="#" onclick="showPage('blog')" id="nav-blog">Blog</a>
+    <a href="#" onclick="showPage('about')" id="nav-about">About</a>
+  </div>
+  <div class="nav-right">
+    <div class="notif-btn" onclick="showNotif()">🔔<div class="notif-dot"></div></div>
+    <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</button>
+    <button class="btn btn-outline" onclick="openAuth('login')">Log in</button>
+    <button class="btn btn-primary" onclick="openAuth('signup')">Sign up</button>
+    <div class="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#" onclick="showPage('home');closeMobileNav()">🏠 Home</a>
+  <a href="#" onclick="showPage('subjects');closeMobileNav()">📚 Courses</a>
+  <a href="#" onclick="showPage('notes');closeMobileNav()">📝 Notes</a>
+  <a href="#" onclick="showPage('pyq');closeMobileNav()">📋 PYQ</a>
+  <a href="#" onclick="showPage('tests');closeMobileNav()">✏️ Mock Tests</a>
+  <a href="#" onclick="showPage('planner');closeMobileNav()">📅 Planner</a>
+  <a href="#" onclick="showPage('community');closeMobileNav()">💬 Community</a>
+  <a href="#" onclick="showPage('blog');closeMobileNav()">📰 Blog</a>
+  <a href="#" onclick="showPage('dashboard');closeMobileNav()">👤 Dashboard</a>
+  <a href="#" onclick="showPage('about');closeMobileNav()">ℹ️ About</a>
+</div>
+
+<!-- ============================================================ HOME PAGE ============================================================ -->
+<div id="home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-badge"><span class="badge-dot"></span>🚀 Bihar Board | JEE | NEET 2025–26</div>
+      <h1>Study Smarter.<br><span class="grad">Score Higher.</span><br><span class="grad2">Win Bigger.</span></h1>
+      <p class="hero-sub">The ultimate free study platform for Bihar Board, JEE & NEET students. Notes, PYQs, mock tests, doubt solving & AI assistance — all in one place.</p>
+
+      <!-- SEARCH -->
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-bar" placeholder="Search notes, chapters, formulas, PYQs..." id="heroSearch">
+        <button class="search-btn" onclick="doSearch()">Search</button>
+      </div>
+
+      <div class="hero-ctas">
+        <button class="btn btn-primary" onclick="showPage('notes')">📚 Explore Resources</button>
+        <button class="btn btn-outline" onclick="showPage('tests')">✏️ Take Mock Test</button>
+        <button class="btn btn-outline" onclick="showPage('planner')">📅 Study Planner</button>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="num" id="stat1">0</div><div class="lbl">Students Helped</div></div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat"><div class="num" id="stat2">0</div><div class="lbl">Notes Uploaded</div></div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat"><div class="num" id="stat3">0</div><div class="lbl">PYQs Available</div></div>
+        <div class="hero-divider"></div>
+        <div class="hero-stat"><div class="num" id="stat4">0</div><div class="lbl">Toppers Mentored</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAM COUNTDOWN -->
+  <section class="countdown-section">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-tag">⏰ Countdown</div>
+        <h2>Days Until Your Exam</h2>
+        <p>Keep track of how much time you have. Every day counts!</p>
+      </div>
+      <div class="countdown-grid">
+        <div class="countdown-card board">
+          <div class="cc-header"><span class="cc-badge">Bihar Board</span>🎯</div>
+          <div class="cc-title">Bihar Board Matric / Inter 2026</div>
+          <div class="cc-date">📅 Exam Date: February 2026</div>
+          <div class="timer-boxes">
+            <div class="timer-box"><span class="timer-num" id="bd-days">--</span><span class="timer-lbl">Days</span></div>
+            <div class="timer-box"><span class="timer-num" id="bd-hrs">--</span><span class="timer-lbl">Hours</span></div>
+            <div class="timer-box"><span class="timer-num" id="bd-min">--</span><span class="timer-lbl">Mins</span></div>
+            <div class="timer-box"><span class="timer-num" id="bd-sec">--</span><span class="timer-lbl">Secs</span></div>
+          </div>
+        </div>
+        <div class="countdown-card jee">
+          <div class="cc-header"><span class="cc-badge">JEE 2026</span>⚗️</div>
+          <div class="cc-title">JEE Main 2026 — Session 1</div>
+          <div class="cc-date">📅 Exam Date: January 2026</div>
+          <div class="timer-boxes">
+            <div class="timer-box"><span class="timer-num" id="jee-days">--</span><span class="timer-lbl">Days</span></div>
+            <div class="timer-box"><span class="timer-num" id="jee-hrs">--</span><span class="timer-lbl">Hours</span></div>
+            <div class="timer-box"><span class="timer-num" id="jee-min">--</span><span class="timer-lbl">Mins</span></div>
+            <div class="timer-box"><span class="timer-num" id="jee-sec">--</span><span class="timer-lbl">Secs</span></div>
+          </div>
+        </div>
+        <div class="countdown-card neet">
+          <div class="cc-header"><span class="cc-badge">NEET 2026</span>🩺</div>
+          <div class="cc-title">NEET UG 2026</div>
+          <div class="cc-date">📅 Exam Date: May 2026</div>
+          <div class="timer-boxes">
+            <div class="timer-box"><span class="timer-num" id="neet-days">--</span><span class="timer-lbl">Days</span></div>
+            <div class="timer-box"><span class="timer-num" id="neet-hrs">--</span><span class="timer-lbl">Hours</span></div>
+            <div class="timer-box"><span class="timer-num" id="neet-min">--</span><span class="timer-lbl">Mins</span></div>
+            <div class="timer-box"><span class="timer-num" id="neet-sec">--</span><span class="timer-lbl">Secs</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUICK ACCESS -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-tag">⚡ Quick Access</div>
+        <h2>Everything You Need, Fast</h2>
+      </div>
+      <div class="quick-cards reveal">
+        <div class="quick-card" onclick="showPage('notes')"><div class="qc-icon">📖</div><div class="qc-title">Notes</div></div>
+        <div class="quick-card" onclick="showPage('tests')"><div class="qc-icon">✏️</div><div class="qc-title">Mock Tests</div></div>
+        <div class="quick-card" onclick="showPage('pyq')"><div class="qc-icon">📋</div><div class="qc-title">PYQ</div></div>
+        <div class="quick-card" onclick="showPage('planner')"><div class="qc-icon">📅</div><div class="qc-title">Planner</div></div>
+        <div class="quick-card" onclick="openFlashcards()"><div class="qc-icon">🃏</div><div class="qc-title">Flashcards</div></div>
+        <div class="quick-card" onclick="showPage('community')"><div class="qc-icon">💬</div><div class="qc-title">Doubts</div></div>
+        <div class="quick-card" onclick="openRankPredictor()"><div class="qc-icon">🎯</div><div class="qc-title">Rank Pred.</div></div>
+        <div class="quick-card" onclick="showPage('toppers')"><div class="qc-icon">🏆</div><div class="qc-title">Toppers</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUBJECT SHORTCUTS -->
+  <section class="section-pad" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-tag">📚 Subjects</div>
+        <h2>Explore by Subject</h2>
+        <p>Class 10, 11, 12 resources for Bihar Board, JEE & NEET all organized subject-wise</p>
+      </div>
+      <div class="cards-grid reveal">
+        <div class="subject-card" onclick="showPage('notes')"><div class="sc-icon" style="background:rgba(124,58,237,0.12);">⚛️</div><div class="sc-title">Physics</div><div class="sc-sub">Mechanics, Optics, Modern Physics & more</div><div class="sc-stat">↗ 2,480 resources</div></div>
+        <div class="subject-card" onclick="showPage('notes')"><div class="sc-icon" style="background:rgba(6,182,212,0.12);">🧪</div><div class="sc-title">Chemistry</div><div class="sc-sub">Organic, Inorganic, Physical Chemistry</div><div class="sc-stat">↗ 1,920 resources</div></div>
+        <div class="subject-card" onclick="showPage('notes')"><div class="sc-icon" style="background:rgba(16,185,129,0.12);">📐</div><div class="sc-title">Mathematics</div><div class="sc-sub">Calculus, Algebra, Coordinate Geometry</div><div class="sc-stat">↗ 3,100 resources</div></div>
+        <div class="subject-card" onclick="showPage('notes')"><div class="sc-icon" style="background:rgba(236,72,153,0.12);">🧬</div><div class="sc-title">Biology</div><div class="sc-sub">Botany, Zoology, Human Physiology</div><div class="sc-stat">↗ 2,200 resources</div></div>
+        <div class="subject-card" onclick="showPage('notes')"><div class="sc-icon" style="background:rgba(245,158,11,0.12);">📖</div><div class="sc-title">Hindi</div><div class="sc-sub">Grammar, Literature, Essay Writing</div><div class="sc-stat">↗ 1,400 resources</div></div>
+        <div class="subject-card" onclick="showPage('notes')"><div class="sc-icon" style="background:rgba(59,130,246,0.12);">🌐</div><div class="sc-title">English</div><div class="sc-sub">Grammar, Prose, Poetry, Writing Skills</div><div class="sc-stat">↗ 1,180 resources</div></div>
+        <div class="subject-card" onclick="showPage('notes')"><div class="sc-icon" style="background:rgba(239,68,68,0.12);">🏛️</div><div class="sc-title">Social Science</div><div class="sc-sub">History, Geography, Civics, Economics</div><div class="sc-stat">↗ 980 resources</div></div>
+        <div class="subject-card" onclick="showPage('notes')"><div class="sc-icon" style="background:rgba(124,58,237,0.12);">💻</div><div class="sc-title">Computer Science</div><div class="sc-sub">Python, Data Structures, Algorithms</div><div class="sc-stat">↗ 760 resources</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section-pad" style="background:var(--bg2)">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-tag">✨ Features</div>
+        <h2>Everything for Your Success</h2>
+        <p>From AI study tools to personalized dashboards — we've built it all for you</p>
+      </div>
+      <div class="features-grid reveal">
+        <div class="feature-card">
+          <div class="fc-top"><div class="fc-icon" style="background:rgba(124,58,237,0.12);">🤖</div><div class="fc-title">AI Study Assistant</div></div>
+          <div class="fc-desc">Get instant answers to any doubt 24/7. Our AI understands your question and gives step-by-step solutions with explanations.</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:92%"></div></div>
+        </div>
+        <div class="feature-card">
+          <div class="fc-top"><div class="fc-icon" style="background:rgba(6,182,212,0.12);">📊</div><div class="fc-title">Smart Analytics</div></div>
+          <div class="fc-desc">See your weak topics, strong areas, time spent studying, and predicted rank based on your performance data.</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:85%"></div></div>
+        </div>
+        <div class="feature-card">
+          <div class="fc-top"><div class="fc-icon" style="background:rgba(16,185,129,0.12);">🎯</div><div class="fc-title">Adaptive Tests</div></div>
+          <div class="fc-desc">AI-curated tests that adapt to your level. Get harder questions as you improve, and focused practice on weak areas.</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div>
+        </div>
+        <div class="feature-card">
+          <div class="fc-top"><div class="fc-icon" style="background:rgba(245,158,11,0.12);">🔥</div><div class="fc-title">Streak System</div></div>
+          <div class="fc-desc">Build daily study habits with our streak tracker. Get badges, achievements, and climb the leaderboard every day.</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div>
+        </div>
+        <div class="feature-card">
+          <div class="fc-top"><div class="fc-icon" style="background:rgba(236,72,153,0.12);">📱</div><div class="fc-title">PWA / Offline Mode</div></div>
+          <div class="fc-desc">Download notes and study offline. Install StudyZone as a PWA on your phone for lightning-fast access anywhere.</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:70%"></div></div>
+        </div>
+        <div class="feature-card">
+          <div class="fc-top"><div class="fc-icon" style="background:rgba(59,130,246,0.12);">🗺️</div><div class="fc-title">Exam Roadmap</div></div>
+          <div class="fc-desc">Visual, interactive study roadmap tailored to your exam. Never miss an important topic with our smart syllabus tracker.</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:88%"></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DAILY CHALLENGE -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-tag">🔥 Daily Challenge</div>
+        <h2>Today's Study Challenge</h2>
+        <p>Complete the daily quiz and earn XP. New questions every day!</p>
+      </div>
+      <div style="max-width:680px;margin:0 auto;" class="reveal">
+        <div style="background:linear-gradient(135deg,rgba(124,58,237,0.12),rgba(6,182,212,0.1));border:1px solid rgba(124,58,237,0.3);border-radius:var(--radius);padding:2rem;margin-bottom:1rem;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;flex-wrap:wrap;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;"><span style="font-size:1.5rem;">🧪</span><div><div style="font-weight:700;">Chemistry — Daily Quiz</div><div style="font-size:0.8rem;color:var(--text2);">5 Questions · 10 Minutes · 50 XP</div></div></div>
+            <div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:9px;padding:6px 14px;font-family:var(--mono);font-weight:700;color:var(--red);font-size:0.9rem;" id="dailyTimer">09:59</div>
+          </div>
+          <div style="display:flex;gap:0.75rem;margin-bottom:1.25rem;">
+            <span class="chip" style="background:rgba(124,58,237,0.1);border-color:rgba(124,58,237,0.3);color:var(--accent3);">🎯 Medium</span>
+            <span class="chip" style="background:rgba(16,185,129,0.1);border-color:rgba(16,185,129,0.3);color:var(--green);">🌟 Streak Bonus</span>
+            <span class="chip" style="background:rgba(245,158,11,0.1);border-color:rgba(245,158,11,0.3);color:var(--amber);">👥 1,243 Playing</span>
+          </div>
+          <button class="btn btn-primary" style="width:100%;padding:13px;font-size:1rem;" onclick="openQuiz()">🚀 Start Daily Challenge</button>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem;">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;text-align:center;"><div style="font-size:1.25rem;font-weight:700;color:var(--amber);">🔥7</div><div style="font-size:0.75rem;color:var(--text3);">Day Streak</div></div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;text-align:center;"><div style="font-size:1.25rem;font-weight:700;color:var(--accent3);">1,240</div><div style="font-size:0.75rem;color:var(--text3);">Total XP</div></div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;text-align:center;"><div style="font-size:1.25rem;font-weight:700;color:var(--cyan);">#142</div><div style="font-size:0.75rem;color:var(--text3);">Rank</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOPPERS SECTION -->
+  <section class="section-pad" style="background:var(--bg2)">
+    <div class="container">
+      <div class="sec-head reveal">
+        <div class="sec-tag">🏆 Toppers</div>
+        <h2>Our Star Performers</h2>
+        <p>Get inspired by students who cracked their exams with StudyZone</p>
+      </div>
+      <div class="toppers-grid reveal">
+        <div class="topper-card"><div class="topper-avatar">A</div><div class="topper-name">Aarav Singh</div><div class="topper-score">JEE Advanced 2025</div><div class="topper-rank">🥇 AIR 247</div></div>
+        <div class="topper-card"><div class="topper-avatar">P</div><div class="topper-name">Priya Kumari</div><div class="topper-score">NEET 2025</div><div class="topper-rank">🥇 AIR 512</div></div>
+        <div class="topper-card"><div class="topper-avatar">R</div><div class="topper-name">Rohit Sharma</div><div class="topper-score">Bihar Board 2025</div><div class="topper-rank">🥇 District 1st</div></div>
+        <div class="topper-card"><div class="topper-avatar">S</div><div class="topper-name">Sneha Gupta</div><div class="topper-score">JEE Main 2025</div><div class="topper-rank">⭐ 99.6 Percentile</div></div>
+        <div class="topper-card"><div class="topper-avatar">M</div><div class="topper-name">Mohit Rai</div><div class="topper-score">NEET 2025</div><div class="topper-rank">⭐ 720/720</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="sec-head reveal"><div class="sec-tag">💬 Students Say</div><h2>What Our Students Say</h2></div>
+      <div class="testimonials-scroll reveal">
+        <div class="testimonial-card"><div class="tc-stars">★★★★★</div><div class="tc-text">"StudyZone ne meri JEE preparation completely transform kar di! The AI doubt solver is incredible — I got my answer at 2 AM during night study!"</div><div class="tc-author"><div class="tc-avatar">AK</div><div><div class="tc-name">Amit Kumar</div><div class="tc-school">JEE 2025 — 98.4 percentile</div></div></div></div>
+        <div class="testimonial-card"><div class="tc-stars">★★★★★</div><div class="tc-text">"Bihar Board ke liye itna free content kahan milta? Notes bhi, PYQ bhi, tests bhi — sab perfect! Mera result bahut acha aaya!"</div><div class="tc-author"><div class="tc-avatar">KD</div><div><div class="tc-name">Khushbu Devi</div><div class="tc-school">Bihar Board 2025 — 94.6%</div></div></div></div>
+        <div class="testimonial-card"><div class="tc-stars">★★★★★</div><div class="tc-text">"The mock tests are exactly like the real exam. I could see my weak topics clearly and focus on them. Scored 680 in NEET!"</div><div class="tc-author"><div class="tc-avatar">RV</div><div><div class="tc-name">Rajan Verma</div><div class="tc-school">NEET 2025 — 680/720</div></div></div></div>
+        <div class="testimonial-card"><div class="tc-stars">★★★★★</div><div class="tc-text">"The Pomodoro timer and study planner are so useful! I was wasting time before but now I study 6 focused hours daily. Life changing!"</div><div class="tc-author"><div class="tc-avatar">AS</div><div><div class="tc-name">Anjali Singh</div><div class="tc-school">JEE Main 2025 — 97.2%</div></div></div></div>
+        <div class="testimonial-card"><div class="tc-stars">★★★★★</div><div class="tc-text">"Flash cards feature is amazing for quick revision. Covered entire Organic Chemistry in 2 days before my exam. Highly recommend!"</div><div class="tc-author"><div class="tc-avatar">SP</div><div><div class="tc-name">Suresh Prasad</div><div class="tc-school">Bihar Board 2025 — 91.8%</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOTIVATIONAL QUOTE -->
+  <section class="quote-section">
+    <div style="font-size:3rem;margin-bottom:1rem;" id="quoteEmoji">💪</div>
+    <div class="quote-text" id="quoteText">"Success is not final, failure is not fatal. It is the courage to continue that counts."</div>
+    <div class="quote-author" id="quoteAuthor">— Winston Churchill</div>
+    <div class="quote-nav">
+      <div class="q-dot active" onclick="setQuote(0)"></div>
+      <div class="q-dot" onclick="setQuote(1)"></div>
+      <div class="q-dot" onclick="setQuote(2)"></div>
+      <div class="q-dot" onclick="setQuote(3)"></div>
+      <div class="q-dot" onclick="setQuote(4)"></div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="nl-inner">
+      <div style="font-size:2.5rem;margin-bottom:0.75rem;">📬</div>
+      <div class="nl-title">Stay Ahead, Stay Updated</div>
+      <div class="nl-sub">Get daily exam tips, current affairs, result updates, and free study material straight to your inbox!</div>
+      <div class="nl-form">
+        <input class="nl-input" placeholder="Enter your email..." id="nlEmail">
+        <button class="nl-submit" onclick="subscribeNewsletter()">Subscribe Free</button>
+      </div>
+      <div style="font-size:0.78rem;color:var(--text3);margin-top:0.75rem;">✅ Join 48,000+ students · No spam ever</div>
+    </div>
+  </section>
+
+  <!-- EXAM ROADMAP -->
+  <section class="section-pad">
+    <div class="container">
+      <div class="sec-head reveal"><div class="sec-tag">🗺️ Roadmap</div><h2>Exam Preparation Roadmap</h2><p>Follow this step-by-step path to crack your exam with confidence</p></div>
+      <div class="roadmap reveal">
+        <div class="rm-item"><div class="rm-content"><div class="rm-title">📌 Foundation Phase</div><div class="rm-date">Month 1–2 · NCERT Mastery</div></div><div class="rm-dot"></div></div>
+        <div class="rm-item"><div class="rm-content"><div class="rm-title">📖 Core Concepts</div><div class="rm-date">Month 3–5 · Chapter-wise Study</div></div><div class="rm-dot"></div></div>
+        <div class="rm-item"><div class="rm-content"><div class="rm-title">🧪 Practice Phase</div><div class="rm-date">Month 6–8 · PYQ + Topic Tests</div></div><div class="rm-dot"></div></div>
+        <div class="rm-item"><div class="rm-content"><div class="rm-title">📊 Mock Test Series</div><div class="rm-date">Month 9–10 · Full Mocks + Analysis</div></div><div class="rm-dot"></div></div>
+        <div class="rm-item"><div class="rm-content"><div class="rm-title">🔁 Revision Sprint</div><div class="rm-date">Month 11 · Formula Sheets + Flash Cards</div></div><div class="rm-dot"></div></div>
+        <div class="rm-item"><div class="rm-content"><div class="rm-title">🎯 Final Week</div><div class="rm-date">Month 12 · Light Revision + Rest</div></div><div class="rm-dot"></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============================================================ NOTES PAGE ============================================================ -->
+<div id="notes" class="page">
+  <div class="section-pad">
+    <div class="container">
+      <div class="sec-head"><div class="sec-tag">📝 Resources</div><h2>Notes & Study Material</h2><p>Class 10, 11, 12 notes for Bihar Board, JEE & NEET — Hindi + English</p></div>
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab(this,'notes-class10')">Class 10</button>
+        <button class="tab" onclick="switchTab(this,'notes-class11')">Class 11</button>
+        <button class="tab" onclick="switchTab(this,'notes-class12')">Class 12</button>
+        <button class="tab" onclick="switchTab(this,'notes-formulas')">Formula Sheets</button>
+        <button class="tab" onclick="switchTab(this,'notes-flash')">Flashcards</button>
+      </div>
+      <div class="filter-tags">
+        <div class="filter-tag active">All</div>
+        <div class="filter-tag" onclick="filterTag(this)">Physics ⚛️</div>
+        <div class="filter-tag" onclick="filterTag(this)">Chemistry 🧪</div>
+        <div class="filter-tag" onclick="filterTag(this)">Math 📐</div>
+        <div class="filter-tag" onclick="filterTag(this)">Biology 🧬</div>
+        <div class="filter-tag" onclick="filterTag(this)">Hindi 📖</div>
+        <div class="filter-tag" onclick="filterTag(this)">English 🌐</div>
+        <div class="filter-tag" onclick="filterTag(this)">SST 🏛️</div>
+      </div>
+      <div id="notes-class10" class="tab-content active">
+        <div class="notes-grid">
+          <div class="note-card"><div class="nc-top"><div class="nc-icon" style="background:rgba(124,58,237,0.1);">⚛️</div><span class="nc-badge">Physics</span></div><div class="nc-title">Light — Reflection & Refraction</div><div class="nc-sub">Class 10 · Chapter 10 · NCERT</div><div class="nc-meta"><span>📄 24 pages</span><span>🔖 Bookmarked</span><span class="nc-dl" onclick="downloadNote()">⬇ Download</span></div></div>
+          <div class="note-card"><div class="nc-top"><div class="nc-icon" style="background:rgba(6,182,212,0.1);">🧪</div><span class="nc-badge">Chemistry</span></div><div class="nc-title">Acids, Bases & Salts</div><div class="nc-sub">Class 10 · Chapter 2 · NCERT</div><div class="nc-meta"><span>📄 18 pages</span><span>⬇ 12.4k</span><span class="nc-dl" onclick="downloadNote()">⬇ Download</span></div></div>
+          <div class="note-card"><div class="nc-top"><div class="nc-icon" style="background:rgba(16,185,129,0.1);">📐</div><span class="nc-badge">Math</span></div><div class="nc-title">Triangles — Properties & Theorems</div><div class="nc-sub">Class 10 · Chapter 6 · NCERT</div><div class="nc-meta"><span>📄 32 pages</span><span>⬇ 9.1k</span><span class="nc-dl" onclick="downloadNote()">⬇ Download</span></div></div>
+          <div class="note-card"><div class="nc-top"><div class="nc-icon" style="background:rgba(236,72,153,0.1);">🧬</div><span class="nc-badge">Biology</span></div><div class="nc-title">Life Processes — Nutrition</div><div class="nc-sub">Class 10 · Chapter 6 · NCERT</div><div class="nc-meta"><span>📄 20 pages</span><span>⬇ 14.2k</span><span class="nc-dl" onclick="downloadNote()">⬇ Download</span></div></div>
+          <div class="note-card"><div class="nc-top"><div class="nc-icon" style="background:rgba(245,158,11,0.1);">📖</div><span class="nc-badge">Hindi</span></div><div class="nc-title">Surdas ke Pad — Summary & Explanation</div><div class="nc-sub">Class 10 · Kshitij · Bihar Board</div><div class="nc-meta"><span>📄 12 pages</span><span>⬇ 8.9k</span><span class="nc-dl" onclick="downloadNote()">⬇ Download</span></div></div>
+          <div class="note-card"><div class="nc-top"><div class="nc-icon" style="background:rgba(59,130,246,0.1);">🌐</div><span class="nc-badge">English</span></div><div class="nc-title">The Midnight Visitor — Summary</div><div class="nc-sub">Class 10 · Footprints Without Feet</div><div class="nc-meta"><span>📄 8 pages</span><span>⬇ 6.2k</span><span class="nc-dl" onclick="downloadNote()">⬇ Download</span></div></div>
+          <div class="note-card"><div class="nc-top"><div class="nc-icon" style="background:rgba(239,68,68,0.1);">🏛️</div><span class="nc-badge">SST</span></div><div class="nc-title">Nationalism in India — Full Notes</div><div class="nc-sub">Class 10 · History · NCERT</div><div class="nc-meta"><span>📄 28 pages</span><span>⬇ 11.3k</span><span class="nc-dl" onclick="downloadNote()">⬇ Download</span></div></div>
+          <div class="note-card"><div class="nc-top"><div class="nc-icon" style="background:rgba(124,58,237,0.1);">⚛️</div><span class="nc-badge">Physics</span></div><div class="nc-title">Electricity — Full Chapter Notes</div><div class="nc-sub">Class 10 · Chapter 12 · NCERT</div><div class="nc-meta"><span>📄 26 pages</span><span>⬇ 15.8k</span><span class="nc-dl" onclick="downloadNote()">⬇ Download</span></div></div>
+        </div>
+      </div>
+      <div id="notes-class11" class="tab-content">
+        <div class="notes-grid">
+          <div class="note-card"><div class="nc-top"><div class="nc-icon" style="background:rgba(124,58,237,0.1);">⚛️</div><span class="nc-badge">Physics</span></div><div class="nc-title">Laws of Motion — Complete Notes</div><div class="nc-sub">Class 11 · Chapter 5 · NCERT + JEE</div><div class="nc-meta"><span>📄 36 pages</span><span>⬇ 18.2k</span><span class="nc-dl" onclick="downloadNote()">⬇ Download</span></div></div>
+          <div class="note-card"><div class="nc-top"><div class="nc-icon" style="background:rgba(6,182,212,0.1);">🧪</div><span class="nc-badge">Chemistry</span></div><div class="nc-title">Chemical Bonding & Molecular Structure</div><div class="nc-sub">Class 11 · Chapter 4 · NCERT + JEE</div><div class="nc-meta"><span>📄 42 pages</span><span>⬇ 21.5k</span><span class="nc-dl" onclick="downloadNote()">⬇ Download</span></div></div>
+          <div class="note-card"><div class="nc-top"><div class="nc-icon" style="background:rgba(16,185,129,0.1);">📐</div><span class="nc-badge">Math</span></div><div class="nc-title">Trigonometry — Formulas & Problems</div><div class="nc-sub">Class 11 · Chapter 3 · JEE Focus</div><div class="nc-meta"><span>📄 30 pages</span><span>⬇ 16.7k</span><span class="nc-dl" onclick="downloadNote()">⬇ Download</span></div></div>
+          <div class="note-card"><div class="nc-top"><div class="nc-icon" style="background:rgba(236,72,153,0.1);">🧬</div><span class="nc-badge">Biology</span></div><div class="nc-title">Cell — Structure & Functions</div><div class="nc-sub">Class 11 · Chapter 8 · NEET Focus</div><div class="nc-meta"><span>📄 38 pages</span><span>⬇ 19.4k</span><span class="nc-dl" onclick="downloadNote()">⬇ Download</span></div></div>
+        </div>
+      </div>
+      <div id="notes-class12" class="tab-content">
+        <div class="notes-grid">
+          <div class="note-card"><div class="nc-top"><div class="nc-icon" style="background:rgba(124,58,237,0.1);">⚛️</div><span class="nc-badge">Physics</span></div><div class="nc-title">Electromagnetic Waves</div><div class="nc-sub">Class 12 · Chapter 8 · NCERT + JEE</div><div class="nc-meta"><span>📄 22 pages</span><span>⬇ 14.6k</span><span class="nc-dl" onclick="downloadNote()">⬇ Download</span></div></div>
+          <div class="note-card"><div class="nc-top"><div class="nc-icon" style="background:rgba(6,182,212,0.1);">🧪</div><span class="nc-badge">Chemistry</span></div><div class="nc-title">Electrochemistry — Full Notes</div><div class="nc-sub">Class 12 · Chapter 3 · JEE + Board</div><div class="nc-meta"><span>📄 34 pages</span><span>⬇ 22.1k</span><span class="nc-dl" onclick="downloadNote()">⬇ Download</span></div></div>
+          <div class="note-card"><div class="nc-top"><div class="nc-icon" style="background:rgba(16,185,129,0.1);">📐</div><span class="nc-badge">Math</span></div><div class="nc-title">Integration — All Methods</div><div class="nc-sub">Class 12 · Chapter 7 · JEE Focus</div><div class="nc-meta"><span>📄 48 pages</span><span>⬇ 28.3k</span><span class="nc-dl" onclick="downloadNote()">⬇ Download</span></div></div>
+          <div class="note-card"><div class="nc-top"><div class="nc-icon" style="background:rgba(236,72,153,0.1);">🧬</div><span class="nc-badge">Biology</span></div><div class="nc-title">Genetics & Evolution</div><div class="nc-sub">Class 12 · Chapter 5–7 · NEET</div><div class="nc-meta"><span>📄 44 pages</span><span>⬇ 24.9k</span><span class="nc-dl" onclick="downloadNote()">⬇ Download</span></div></div>
+        </div>
+      </div>
+      <div id="notes-formulas" class="tab-content">
+        <div style="margin-bottom:1.25rem;font-size:0.875rem;color:var(--text2);">📌 Quick reference formula sheets for all subjects — perfect for last-minute revision</div>
+        <div class="formula-grid">
+          <div class="formula-card"><div class="formula-name">Kinematics</div><div class="formula-eq">v = u + at, s = ut + ½at²</div><div class="formula-desc">Equations of uniformly accelerated motion</div></div>
+          <div class="formula-card"><div class="formula-name">Newton's 2nd Law</div><div class="formula-eq">F = ma</div><div class="formula-desc">Net force equals mass times acceleration</div></div>
+          <div class="formula-card"><div class="formula-name">Work-Energy Theorem</div><div class="formula-eq">W = ΔKE = ½mv² − ½mu²</div><div class="formula-desc">Work done equals change in kinetic energy</div></div>
+          <div class="formula-card"><div class="formula-name">Ohm's Law</div><div class="formula-eq">V = IR</div><div class="formula-desc">Voltage equals current times resistance</div></div>
+          <div class="formula-card"><div class="formula-name">Quadratic Formula</div><div class="formula-eq">x = (−b ± √(b²−4ac)) / 2a</div><div class="formula-desc">Roots of ax² + bx + c = 0</div></div>
+          <div class="formula-card"><div class="formula-name">Ideal Gas Law</div><div class="formula-eq">PV = nRT</div><div class="formula-desc">Pressure, Volume, moles, temperature relation</div></div>
+          <div class="formula-card"><div class="formula-name">Molarity</div><div class="formula-eq">M = n / V(L)</div><div class="formula-desc">Moles of solute per litre of solution</div></div>
+          <div class="formula-card"><div class="formula-name">Photosynthesis</div><div class="formula-eq">6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂</div><div class="formula-desc">Overall equation of photosynthesis</div></div>
+        </div>
+      </div>
+      <div id="notes-flash" class="tab-content">
+        <div style="max-width:520px;margin:0 auto;">
+          <div class="flashcard-wrap" onclick="flipCard()" id="flashcard">
+            <div class="flashcard" id="flashcardInner">
+              <div class="fc-face fc-front"><div class="fc-face-q" id="flashQ">What is Newton's First Law of Motion?</div></div>
+              <div class="fc-face fc-back"><div class="fc-face-a" id="flashA">An object at rest stays at rest, and an object in motion stays in motion unless acted upon by an external force.</div></div>
+            </div>
+          </div>
+          <div class="fc-hint">👆 Tap the card to flip it</div>
+          <div class="fc-controls">
+            <button class="btn btn-outline" onclick="prevCard()">← Previous</button>
+            <button class="btn btn-outline" onclick="nextCard()">Next →</button>
+            <button class="btn btn-primary" onclick="shuffleCards()">🔀 Shuffle</button>
+          </div>
+          <div style="text-align:center;margin-top:1rem;font-size:0.82rem;color:var(--text3);" id="cardNum">Card 1 / 6</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ PYQ PAGE ============================================================ -->
+<div id="pyq" class="page">
+  <div class="section-pad">
+    <div class="container">
+      <div class="sec-head"><div class="sec-tag">📋 PYQ</div><h2>Previous Year Questions</h2><p>Practice with actual exam questions from 2015–2024. Filter by year, subject, and chapter.</p></div>
+      <div class="pyq-filters">
+        <select class="pyq-select" onchange="filterPYQ()"><option>All Exams</option><option>Bihar Board</option><option>JEE Main</option><option>JEE Advanced</option><option>NEET</option></select>
+        <select class="pyq-select" onchange="filterPYQ()"><option>All Years</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option></select>
+        <select class="pyq-select" onchange="filterPYQ()"><option>All Subjects</option><option>Physics</option><option>Chemistry</option><option>Mathematics</option><option>Biology</option></select>
+        <select class="pyq-select" onchange="filterPYQ()"><option>All Types</option><option>MCQ</option><option>Numerical</option><option>Subjective</option></select>
+      </div>
+      <div id="pyqList">
+        <div class="pyq-card"><div class="pyq-top"><div class="pyq-q">A particle moves with uniform acceleration. If the distances covered in nth and (n+1)th seconds are Sₙ and Sₙ₊₁, then the acceleration of the particle is:</div><span class="pyq-year">JEE 2024</span></div><div style="font-size:0.82rem;color:var(--text3);margin-bottom:0.5rem;">⚛️ Physics · Kinematics</div><div class="pyq-actions"><button class="pyq-btn" onclick="showAnswer(this)">👁 View Answer</button><button class="pyq-btn">📝 Attempt</button><button class="pyq-btn">🔖 Save</button></div></div>
+        <div class="pyq-card"><div class="pyq-top"><div class="pyq-q">The hybridization of central atom in SF₆, BrF₅, and PCl₅ respectively are:</div><span class="pyq-year">NEET 2024</span></div><div style="font-size:0.82rem;color:var(--text3);margin-bottom:0.5rem;">🧪 Chemistry · Chemical Bonding</div><div class="pyq-actions"><button class="pyq-btn" onclick="showAnswer(this)">👁 View Answer</button><button class="pyq-btn">📝 Attempt</button><button class="pyq-btn">🔖 Save</button></div></div>
+        <div class="pyq-card"><div class="pyq-top"><div class="pyq-q">If f(x) = x³ − 3x + 2 and g(x) = f(f(x)), then g'(0) equals:</div><span class="pyq-year">JEE 2023</span></div><div style="font-size:0.82rem;color:var(--text3);margin-bottom:0.5rem;">📐 Mathematics · Calculus</div><div class="pyq-actions"><button class="pyq-btn" onclick="showAnswer(this)">👁 View Answer</button><button class="pyq-btn">📝 Attempt</button><button class="pyq-btn">🔖 Save</button></div></div>
+        <div class="pyq-card"><div class="pyq-top"><div class="pyq-q">Mangrove forests are well adapted for growing in saline water. Which of the following is NOT a characteristic of mangroves?</div><span class="pyq-year">NEET 2023</span></div><div style="font-size:0.82rem;color:var(--text3);margin-bottom:0.5rem;">🧬 Biology · Ecology</div><div class="pyq-actions"><button class="pyq-btn" onclick="showAnswer(this)">👁 View Answer</button><button class="pyq-btn">📝 Attempt</button><button class="pyq-btn">🔖 Save</button></div></div>
+        <div class="pyq-card"><div class="pyq-top"><div class="pyq-q">Bihar Board 2024: विद्युत आवेश क्या है? आवेश के संरक्षण का नियम लिखें और समझाएँ।</div><span class="pyq-year">Board 2024</span></div><div style="font-size:0.82rem;color:var(--text3);margin-bottom:0.5rem;">⚛️ Physics · Electrostatics · Bihar Board</div><div class="pyq-actions"><button class="pyq-btn" onclick="showAnswer(this)">👁 View Answer</button><button class="pyq-btn">📝 Attempt</button><button class="pyq-btn">🔖 Save</button></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ TESTS PAGE ============================================================ -->
+<div id="tests" class="page">
+  <div class="section-pad">
+    <div class="container">
+      <div class="sec-head"><div class="sec-tag">✏️ Tests</div><h2>Mock Tests & Quizzes</h2><p>Chapter-wise, full-length, and AI-adaptive tests to sharpen your preparation</p></div>
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab(this,'tests-full')">Full Mock Tests</button>
+        <button class="tab" onclick="switchTab(this,'tests-chapter')">Chapter-wise</button>
+        <button class="tab" onclick="switchTab(this,'tests-leader')">Leaderboard</button>
+      </div>
+      <div id="tests-full" class="tab-content active">
+        <div class="cards-grid">
+          <div class="test-card"><div class="test-header"><span>⚛️ Physics</span><span class="test-difficulty diff-hard">Hard</span></div><div class="test-title">JEE Main — Full Physics Mock #12</div><div class="test-meta"><span>⏱ 90 mins</span><span>❓ 75 Qs</span><span>🎯 300 marks</span></div><button class="test-start" onclick="openQuiz()">Start Test →</button></div>
+          <div class="test-card"><div class="test-header"><span>🧪 Chemistry</span><span class="test-difficulty diff-med">Medium</span></div><div class="test-title">Bihar Board Inter Chemistry Mock #7</div><div class="test-meta"><span>⏱ 180 mins</span><span>❓ 70 Qs</span><span>🎯 100 marks</span></div><button class="test-start" onclick="openQuiz()">Start Test →</button></div>
+          <div class="test-card"><div class="test-header"><span>🧬 Biology</span><span class="test-difficulty diff-med">Medium</span></div><div class="test-title">NEET Biology Full Mock #15</div><div class="test-meta"><span>⏱ 120 mins</span><span>❓ 90 Qs</span><span>🎯 360 marks</span></div><button class="test-start" onclick="openQuiz()">Start Test →</button></div>
+          <div class="test-card"><div class="test-header"><span>📐 Math</span><span class="test-difficulty diff-easy">Easy</span></div><div class="test-title">Bihar Board Class 10 Math Practice</div><div class="test-meta"><span>⏱ 60 mins</span><span>❓ 40 Qs</span><span>🎯 80 marks</span></div><button class="test-start" onclick="openQuiz()">Start Test →</button></div>
+          <div class="test-card"><div class="test-header"><span>🤖 AI</span><span class="test-difficulty diff-med">Adaptive</span></div><div class="test-title">AI-Curated Weak Topic Test</div><div class="test-meta"><span>⏱ 45 mins</span><span>❓ 30 Qs</span><span>🎯 120 marks</span></div><button class="test-start" onclick="openQuiz()">Start Test →</button></div>
+          <div class="test-card"><div class="test-header"><span>📋 PYQ</span><span class="test-difficulty diff-hard">Hard</span></div><div class="test-title">JEE Main 2023 — Complete Paper</div><div class="test-meta"><span>⏱ 180 mins</span><span>❓ 90 Qs</span><span>🎯 300 marks</span></div><button class="test-start" onclick="openQuiz()">Start Test →</button></div>
+        </div>
+      </div>
+      <div id="tests-chapter" class="tab-content">
+        <div class="filter-tags" style="margin-bottom:1.5rem;">
+          <div class="filter-tag active">Physics</div>
+          <div class="filter-tag" onclick="filterTag(this)">Chemistry</div>
+          <div class="filter-tag" onclick="filterTag(this)">Math</div>
+          <div class="filter-tag" onclick="filterTag(this)">Biology</div>
+        </div>
+        <div class="cards-grid">
+          <div class="test-card"><div class="test-header"><span>Chapter 1</span><span class="test-difficulty diff-easy">Easy</span></div><div class="test-title">Physical World & Measurement</div><div class="test-meta"><span>⏱ 20 mins</span><span>❓ 20 Qs</span></div><button class="test-start" onclick="openQuiz()">Start Quiz →</button></div>
+          <div class="test-card"><div class="test-header"><span>Chapter 2</span><span class="test-difficulty diff-easy">Easy</span></div><div class="test-title">Kinematics — 1D & 2D Motion</div><div class="test-meta"><span>⏱ 25 mins</span><span>❓ 25 Qs</span></div><button class="test-start" onclick="openQuiz()">Start Quiz →</button></div>
+          <div class="test-card"><div class="test-header"><span>Chapter 5</span><span class="test-difficulty diff-med">Medium</span></div><div class="test-title">Laws of Motion & Applications</div><div class="test-meta"><span>⏱ 30 mins</span><span>❓ 30 Qs</span></div><button class="test-start" onclick="openQuiz()">Start Quiz →</button></div>
+          <div class="test-card"><div class="test-header"><span>Chapter 8</span><span class="test-difficulty diff-hard">Hard</span></div><div class="test-title">Gravitation — Advanced Problems</div><div class="test-meta"><span>⏱ 35 mins</span><span>❓ 30 Qs</span></div><button class="test-start" onclick="openQuiz()">Start Quiz →</button></div>
+        </div>
+      </div>
+      <div id="tests-leader" class="tab-content">
+        <div style="max-width:560px;">
+          <div style="display:flex;gap:0.75rem;margin-bottom:1.5rem;">
+            <select class="pyq-select"><option>This Week</option><option>This Month</option><option>All Time</option></select>
+            <select class="pyq-select"><option>All Exams</option><option>JEE</option><option>NEET</option><option>Bihar Board</option></select>
+          </div>
+          <div class="lb-item"><div class="lb-rank gold">🥇</div><div class="lb-avatar" style="background:linear-gradient(135deg,#7c3aed,#ec4899);">AS</div><div class="lb-info"><div class="lb-name">Aarav Singh</div><div class="lb-school">Patna · JEE</div></div><div class="lb-score">9,840 XP</div></div>
+          <div class="lb-item"><div class="lb-rank silver">🥈</div><div class="lb-avatar" style="background:linear-gradient(135deg,#06b6d4,#7c3aed);">PK</div><div class="lb-info"><div class="lb-name">Priya Kumari</div><div class="lb-school">Bhagalpur · NEET</div></div><div class="lb-score">9,420 XP</div></div>
+          <div class="lb-item"><div class="lb-rank bronze">🥉</div><div class="lb-avatar" style="background:linear-gradient(135deg,#10b981,#06b6d4);">RS</div><div class="lb-info"><div class="lb-name">Rohit Sharma</div><div class="lb-school">Muzaffarpur · Board</div></div><div class="lb-score">8,960 XP</div></div>
+          <div class="lb-item"><div class="lb-rank" style="color:var(--text2);">4</div><div class="lb-avatar" style="background:linear-gradient(135deg,#f59e0b,#ec4899);">SG</div><div class="lb-info"><div class="lb-name">Sneha Gupta</div><div class="lb-school">Gaya · JEE</div></div><div class="lb-score">8,740 XP</div></div>
+          <div class="lb-item" style="border:1px solid rgba(124,58,237,0.3);background:rgba(124,58,237,0.05);"><div class="lb-rank" style="color:var(--accent2);">#142</div><div class="lb-avatar" style="background:var(--grad1);">You</div><div class="lb-info"><div class="lb-name">You</div><div class="lb-school">Patna</div></div><div class="lb-score">1,240 XP</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ PLANNER PAGE ============================================================ -->
+<div id="planner" class="page">
+  <div class="section-pad">
+    <div class="container">
+      <div class="sec-head"><div class="sec-tag">📅 Planner</div><h2>Smart Study Planner</h2><p>Set goals, track tasks, use Pomodoro timer and manage your study time like a topper</p></div>
+      <div class="planner-grid">
+        <div>
+          <div class="planner-card" style="margin-bottom:1.25rem;">
+            <div class="planner-title">📋 Today's Tasks <span style="font-size:0.75rem;color:var(--text3);font-weight:400;">(April 10)</span></div>
+            <div id="taskList">
+              <div class="task-item"><div class="task-check" onclick="toggleTask(this)">✓</div><div class="task-text">Read Physics Ch.8 — Electromagnetic Waves</div></div>
+              <div class="task-item"><div class="task-check done" onclick="toggleTask(this)">✓</div><div class="task-text done">Solve 20 PYQ Chemistry questions</div></div>
+              <div class="task-item"><div class="task-check" onclick="toggleTask(this)">✓</div><div class="task-text">Watch integration lecture video</div></div>
+              <div class="task-item"><div class="task-check done" onclick="toggleTask(this)">✓</div><div class="task-text done">Complete Biology flashcards — Genetics</div></div>
+              <div class="task-item"><div class="task-check" onclick="toggleTask(this)">✓</div><div class="task-text">Attempt Daily Quiz — Chemistry</div></div>
+            </div>
+            <div style="display:flex;gap:0.5rem;margin-top:1rem;">
+              <input id="newTask" placeholder="Add new task..." class="auth-input" style="flex:1;padding:8px 12px;font-size:0.85rem;">
+              <button class="btn btn-primary" onclick="addTask()" style="padding:8px 16px;font-size:0.85rem;">+ Add</button>
+            </div>
+          </div>
+          <div class="planner-card">
+            <div class="planner-title">🎯 Weekly Goal</div>
+            <div style="margin-bottom:1rem;">
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.35rem;"><span>Physics</span><span style="color:var(--accent3);">14/20 hrs</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:70%"></div></div>
+            </div>
+            <div style="margin-bottom:1rem;">
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.35rem;"><span>Chemistry</span><span style="color:var(--green);">12/15 hrs</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:80%;background:var(--grad3)"></div></div>
+            </div>
+            <div>
+              <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:0.35rem;"><span>Mathematics</span><span style="color:var(--cyan);">8/20 hrs</span></div>
+              <div class="progress-bar"><div class="progress-fill" style="width:40%;background:var(--grad2)"></div></div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div class="planner-card" style="margin-bottom:1.25rem;">
+            <div class="planner-title">🍅 Pomodoro Timer</div>
+            <div class="pomodoro">
+              <div class="pom-circle">
+                <div class="pom-ring" id="pomRing"></div>
+                <div><div class="pom-time" id="pomTime">25:00</div><div class="pom-label" id="pomMode">Focus</div></div>
+              </div>
+              <div class="pom-controls">
+                <button class="pom-btn" onclick="resetPomodoro()">↺</button>
+                <button class="pom-btn primary" onclick="togglePomodoro()" id="pomBtn">▶</button>
+                <button class="pom-btn" onclick="skipPomodoro()">⏭</button>
+              </div>
+              <div style="display:flex;gap:0.5rem;margin-top:1rem;justify-content:center;">
+                <button class="tab active" onclick="setPomMode(25,'Focus')">25 min</button>
+                <button class="tab" onclick="setPomMode(5,'Short Break')">5 min</button>
+                <button class="tab" onclick="setPomMode(15,'Long Break')">15 min</button>
+              </div>
+            </div>
+          </div>
+          <div class="planner-card">
+            <div class="planner-title">📊 This Week Heatmap</div>
+            <div style="font-size:0.78rem;color:var(--text3);margin-bottom:0.75rem;">April 4 – April 10</div>
+            <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;">
+              <div style="text-align:center;font-size:0.65rem;color:var(--text3);">Mon</div><div style="text-align:center;font-size:0.65rem;color:var(--text3);">Tue</div><div style="text-align:center;font-size:0.65rem;color:var(--text3);">Wed</div><div style="text-align:center;font-size:0.65rem;color:var(--text3);">Thu</div><div style="text-align:center;font-size:0.65rem;color:var(--text3);">Fri</div><div style="text-align:center;font-size:0.65rem;color:var(--text3);">Sat</div><div style="text-align:center;font-size:0.65rem;color:var(--text3);">Sun</div>
+              <div style="height:40px;border-radius:6px;background:rgba(124,58,237,0.7);display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:#fff;">6h</div>
+              <div style="height:40px;border-radius:6px;background:rgba(124,58,237,0.5);display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:#fff;">4h</div>
+              <div style="height:40px;border-radius:6px;background:var(--accent2);display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:#fff;">8h</div>
+              <div style="height:40px;border-radius:6px;background:rgba(124,58,237,0.3);display:flex;align-items:center;justify-content:center;font-size:0.72rem;color:#fff;">2h</div>
+              <div style="height:40px;border-radius:6px;background:rgba(124,58,237,0.6);display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:#fff;">5h</div>
+              <div style="height:40px;border-radius:6px;background:rgba(124,58,237,0.8);display:flex;align-items:center;justify-content:center;font-size:0.72rem;font-weight:700;color:#fff;">7h</div>
+              <div style="height:40px;border-radius:6px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:0.72rem;color:var(--text3);">–</div>
+            </div>
+            <div style="display:flex;align-items:center;gap:0.5rem;margin-top:0.75rem;font-size:0.75rem;color:var(--text3);">Less<div style="display:flex;gap:3px;"><div style="width:12px;height:12px;border-radius:3px;background:var(--bg3)"></div><div style="width:12px;height:12px;border-radius:3px;background:rgba(124,58,237,0.25)"></div><div style="width:12px;height:12px;border-radius:3px;background:rgba(124,58,237,0.5)"></div><div style="width:12px;height:12px;border-radius:3px;background:var(--accent2)"></div></div>More</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RANK PREDICTOR -->
+      <div style="margin-top:2rem;">
+        <div class="sec-head" style="margin-top:2rem;"><div class="sec-tag">🎯 Tools</div><h2>Rank Predictor</h2><p>Enter your expected marks to predict your rank</p></div>
+        <div class="rank-pred" style="max-width:560px;margin:0 auto;">
+          <div class="rank-input-row">
+            <div class="form-group"><label>Select Exam</label><select><option>JEE Main</option><option>JEE Advanced</option><option>NEET</option><option>Bihar Board</option></select></div>
+            <div class="form-group"><label>Expected Marks</label><input type="number" placeholder="e.g. 240" id="predMarks"></div>
+          </div>
+          <div class="rank-input-row">
+            <div class="form-group"><label>Physics Score</label><input type="number" placeholder="0–100"></div>
+            <div class="form-group"><label>Chemistry Score</label><input type="number" placeholder="0–100"></div>
+          </div>
+          <div class="form-group"><label>Math / Biology Score</label><input type="number" placeholder="0–100" style="width:100%"></div>
+          <button class="btn btn-primary" style="width:100%;padding:13px;margin-top:1rem;font-size:1rem;" onclick="predictRank()">🔮 Predict My Rank</button>
+          <div class="rank-result" id="rankResult">
+            <div style="font-size:0.82rem;color:var(--text3);margin-bottom:0.5rem;">Predicted Rank Range</div>
+            <div class="rank-result-num" id="rankNum">12,400 – 18,600</div>
+            <div class="rank-result-label">Based on JEE Main 2025 data · ~75 marks</div>
+            <div style="margin-top:0.75rem;font-size:0.8rem;color:var(--green);">✅ Eligible for NITs in your category</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ COMMUNITY PAGE ============================================================ -->
+<div id="community" class="page">
+  <div class="section-pad">
+    <div class="container">
+      <div class="sec-head"><div class="sec-tag">💬 Community</div><h2>Student Community & Doubts</h2><p>Ask questions, help others, find study partners, and grow together</p></div>
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab(this,'comm-doubts')">Doubts Forum</button>
+        <button class="tab" onclick="switchTab(this,'comm-discuss')">Discussions</button>
+        <button class="tab" onclick="switchTab(this,'comm-partner')">Study Partners</button>
+        <button class="tab" onclick="switchTab(this,'comm-wall')">Motivation Wall</button>
+      </div>
+      <div id="comm-doubts" class="tab-content active">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;flex-wrap:wrap;gap:0.75rem;">
+          <div class="filter-tags" style="margin:0;">
+            <div class="filter-tag active">All</div>
+            <div class="filter-tag" onclick="filterTag(this)">Physics</div>
+            <div class="filter-tag" onclick="filterTag(this)">Chemistry</div>
+            <div class="filter-tag" onclick="filterTag(this)">Math</div>
+            <div class="filter-tag" onclick="filterTag(this)">Biology</div>
+            <div class="filter-tag" onclick="filterTag(this)">Unsolved</div>
+          </div>
+          <button class="btn btn-primary" onclick="askDoubt()">+ Ask Doubt</button>
+        </div>
+        <div class="doubt-card"><div class="dc-header"><div class="dc-avatar" style="background:var(--grad1);">AK</div><div class="dc-info"><div class="dc-name">Amit Kumar</div><div class="dc-time">2 hours ago · Physics · Class 12</div></div></div><div class="dc-question">When a charged particle moves in a magnetic field, it follows a circular path. But if the particle has a velocity component along the field direction, why does it follow a helical path instead? I'm confused about the superposition of motions here.</div><div class="dc-actions"><button class="dc-btn dc-resolved">✅ Solved (4 answers)</button><button class="dc-btn">👁 View Answers</button><button class="dc-btn">👍 Helpful (12)</button><button class="dc-btn">🔖 Save</button></div></div>
+        <div class="doubt-card"><div class="dc-header"><div class="dc-avatar" style="background:var(--grad2);">PD</div><div class="dc-info"><div class="dc-name">Priti Devi</div><div class="dc-time">4 hours ago · Chemistry · Class 11</div></div></div><div class="dc-question">In VSEPR theory, why does a water molecule have a bent shape even though oxygen has 4 electron pairs? I can't visualize how 2 lone pairs and 2 bonding pairs create a 104.5° bond angle specifically.</div><div class="dc-actions"><button class="dc-btn">❓ Unsolved</button><button class="dc-btn">📝 Answer</button><button class="dc-btn">👍 Helpful (8)</button><button class="dc-btn">🔖 Save</button></div></div>
+        <div class="doubt-card"><div class="dc-header"><div class="dc-avatar" style="background:linear-gradient(135deg,#10b981,#7c3aed);">RS</div><div class="dc-info"><div class="dc-name">Rahul Singh</div><div class="dc-time">6 hours ago · Math · Class 12</div></div></div><div class="dc-question">For the integral ∫(x² + 1)/(x⁴ + 1)dx, which substitution method should I use? I tried t = x² but got stuck. Please explain step by step.</div><div class="dc-actions"><button class="dc-btn dc-resolved">✅ Solved (2 answers)</button><button class="dc-btn">👁 View Answers</button><button class="dc-btn">👍 Helpful (15)</button></div></div>
+      </div>
+      <div id="comm-discuss" class="tab-content">
+        <button class="btn btn-primary" style="margin-bottom:1.25rem;" onclick="newPost()">+ New Post</button>
+        <div class="forum-item"><div class="fi-top"><div class="fi-title">Best strategy to score 95%+ in Bihar Board Class 12 in 3 months?</div><span class="fi-badge" style="background:rgba(16,185,129,0.1);color:var(--green);">📈 Strategy</span></div><div class="fi-meta"><div class="fi-stat">💬 34 replies</div><div class="fi-stat">👁 2.4k views</div><div class="fi-stat">🕐 1 hour ago</div></div></div>
+        <div class="forum-item"><div class="fi-top"><div class="fi-title">JEE Main 2026 — What topics to focus on after Paper 1 analysis?</div><span class="fi-badge" style="background:rgba(6,182,212,0.1);color:var(--cyan);">🎯 JEE</span></div><div class="fi-meta"><div class="fi-stat">💬 67 replies</div><div class="fi-stat">👁 5.1k views</div><div class="fi-stat">🕐 3 hours ago</div></div></div>
+        <div class="forum-item"><div class="fi-top"><div class="fi-title">Anyone else using StudyZone's AI chatbot? Share your experience!</div><span class="fi-badge" style="background:rgba(124,58,237,0.1);color:var(--accent3);">🤖 AI</span></div><div class="fi-meta"><div class="fi-stat">💬 89 replies</div><div class="fi-stat">👁 7.8k views</div><div class="fi-stat">🕐 5 hours ago</div></div></div>
+        <div class="forum-item"><div class="fi-top"><div class="fi-title">NEET aspirants from Bihar — share your daily study schedule!</div><span class="fi-badge" style="background:rgba(236,72,153,0.1);color:var(--pink);">🩺 NEET</span></div><div class="fi-meta"><div class="fi-stat">💬 112 replies</div><div class="fi-stat">👁 9.2k views</div><div class="fi-stat">🕐 Yesterday</div></div></div>
+      </div>
+      <div id="comm-partner" class="tab-content">
+        <div style="max-width:560px;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.75rem;margin-bottom:1.5rem;">
+          <div style="font-weight:700;margin-bottom:1rem;">🔍 Find Study Partner</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1rem;">
+            <div class="form-group"><label>Exam</label><select style="width:100%;padding:9px;background:var(--bg3);border:1px solid var(--border2);border-radius:9px;color:var(--text);font-family:var(--font);"><option>JEE</option><option>NEET</option><option>Bihar Board</option></select></div>
+            <div class="form-group"><label>City / District</label><input type="text" placeholder="e.g. Patna" class="auth-input" style="padding:9px;font-size:0.875rem;"></div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;">🔍 Find Partners</button>
+        </div>
+        <div class="cards-grid">
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;"><div style="display:flex;align-items:center;gap:10px;margin-bottom:0.75rem;"><div style="width:44px;height:44px;border-radius:50%;background:var(--grad1);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;">SK</div><div><div style="font-weight:700;font-size:0.9rem;">Santosh Kumar</div><div style="font-size:0.75rem;color:var(--text3);">Patna · JEE 2026</div></div></div><div style="font-size:0.82rem;color:var(--text2);margin-bottom:0.75rem;">Studying 8hrs/day. Strong in Physics, needs help in Organic Chem.</div><button class="btn btn-outline" style="width:100%;font-size:0.82rem;">💬 Connect</button></div>
+          <div style="background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;"><div style="display:flex;align-items:center;gap:10px;margin-bottom:0.75rem;"><div style="width:44px;height:44px;border-radius:50%;background:var(--grad2);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;">NG</div><div><div style="font-weight:700;font-size:0.9rem;">Nikita Gupta</div><div style="font-size:0.75rem;color:var(--text3);">Muzaffarpur · NEET 2026</div></div></div><div style="font-size:0.82rem;color:var(--text2);margin-bottom:0.75rem;">Biology expert, looking for physics study partner. Online sessions via Zoom.</div><button class="btn btn-outline" style="width:100%;font-size:0.82rem;">💬 Connect</button></div>
+        </div>
+      </div>
+      <div id="comm-wall" class="tab-content">
+        <div style="text-align:center;margin-bottom:1.5rem;">
+          <textarea placeholder="Share your motivational message, achievement or study tip..." style="width:100%;max-width:500px;padding:12px;background:var(--card);border:1px solid var(--border2);border-radius:12px;font-family:var(--font);color:var(--text);font-size:0.875rem;min-height:90px;resize:vertical;outline:none;display:block;margin:0 auto 0.75rem;"></textarea>
+          <button class="btn btn-primary" onclick="postWall()">🌟 Share to Wall</button>
+        </div>
+        <div class="cards-grid">
+          <div style="background:linear-gradient(135deg,rgba(124,58,237,0.1),rgba(236,72,153,0.05));border:1px solid rgba(124,58,237,0.2);border-radius:var(--radius);padding:1.25rem;"><div style="font-size:1rem;font-weight:600;margin-bottom:0.75rem;">"Just got 98% in my Physics unit test after following StudyZone's weak topic analysis! Never giving up! 🔥"</div><div style="font-size:0.78rem;color:var(--text3);">— Suraj Kumar, Patna · 2 hours ago · ❤️ 48 likes</div></div>
+          <div style="background:linear-gradient(135deg,rgba(6,182,212,0.08),rgba(16,185,129,0.05));border:1px solid rgba(6,182,212,0.2);border-radius:var(--radius);padding:1.25rem;"><div style="font-size:1rem;font-weight:600;margin-bottom:0.75rem;">"Day 30 of 8 hours daily study. Streak intact! Who else is on a 30+ day streak? Let's go! 💪"</div><div style="font-size:0.78rem;color:var(--text3);">— Meera Devi, Bhagalpur · 4 hours ago · ❤️ 92 likes</div></div>
+          <div style="background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(239,68,68,0.05));border:1px solid rgba(245,158,11,0.2);border-radius:var(--radius);padding:1.25rem;"><div style="font-size:1rem;font-weight:600;margin-bottom:0.75rem;">"Tip: Study your weakest subject FIRST every morning when your brain is fresh. Changed my life! 📚"</div><div style="font-size:0.78rem;color:var(--text3);">— Vishal Singh, Gaya · 6 hours ago · ❤️ 134 likes</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ BLOG PAGE ============================================================ -->
+<div id="blog" class="page">
+  <div class="section-pad">
+    <div class="container">
+      <div class="sec-head"><div class="sec-tag">📰 Blog</div><h2>Updates, Tips & Exam News</h2><p>Stay informed about exam dates, result updates, study strategies and more</p></div>
+      <div class="filter-tags">
+        <div class="filter-tag active">All</div>
+        <div class="filter-tag" onclick="filterTag(this)">Exam News 📢</div>
+        <div class="filter-tag" onclick="filterTag(this)">Study Tips 📖</div>
+        <div class="filter-tag" onclick="filterTag(this)">Toppers Interview 🏆</div>
+        <div class="filter-tag" onclick="filterTag(this)">Motivation 💪</div>
+        <div class="filter-tag" onclick="filterTag(this)">Scholarships 🎓</div>
+      </div>
+      <div class="blog-grid">
+        <div class="blog-card"><div class="blog-img" style="background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(236,72,153,0.1));">📢</div><div class="blog-body"><div class="blog-tag">Exam News</div><div class="blog-title">Bihar Board Class 10 & 12 Result 2025 — Date Announced!</div><div class="blog-meta"><span>📅 April 8, 2025</span><span>⏱ 3 min read</span></div></div></div>
+        <div class="blog-card"><div class="blog-img" style="background:linear-gradient(135deg,rgba(6,182,212,0.15),rgba(124,58,237,0.1));">🎯</div><div class="blog-body"><div class="blog-tag">Study Tips</div><div class="blog-title">How to Score 95%+ in Bihar Board: A Topper's Complete Guide</div><div class="blog-meta"><span>📅 April 5, 2025</span><span>⏱ 8 min read</span></div></div></div>
+        <div class="blog-card"><div class="blog-img" style="background:linear-gradient(135deg,rgba(16,185,129,0.15),rgba(6,182,212,0.1));">🏆</div><div class="blog-body"><div class="blog-tag">Topper's Interview</div><div class="blog-title">AIR 247 Aarav Singh: "I Failed 3 Times Before Cracking JEE"</div><div class="blog-meta"><span>📅 April 2, 2025</span><span>⏱ 12 min read</span></div></div></div>
+        <div class="blog-card"><div class="blog-img" style="background:linear-gradient(135deg,rgba(245,158,11,0.15),rgba(239,68,68,0.1));">📖</div><div class="blog-body"><div class="blog-tag">Study Tips</div><div class="blog-title">Best Books for JEE 2026 — Subject-wise Recommended List</div><div class="blog-meta"><span>📅 March 30, 2025</span><span>⏱ 6 min read</span></div></div></div>
+        <div class="blog-card"><div class="blog-img" style="background:linear-gradient(135deg,rgba(236,72,153,0.15),rgba(124,58,237,0.1));">🎓</div><div class="blog-body"><div class="blog-tag">Scholarship</div><div class="blog-title">Top 10 Scholarships for Bihar Students in 2025–26</div><div class="blog-meta"><span>📅 March 28, 2025</span><span>⏱ 5 min read</span></div></div></div>
+        <div class="blog-card"><div class="blog-img" style="background:linear-gradient(135deg,rgba(59,130,246,0.15),rgba(16,185,129,0.1));">💪</div><div class="blog-body"><div class="blog-tag">Motivation</div><div class="blog-title">10 Things Every JEE/NEET Aspirant Must Read Before Giving Up</div><div class="blog-meta"><span>📅 March 25, 2025</span><span>⏱ 4 min read</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ SUBJECTS PAGE ============================================================ -->
+<div id="subjects" class="page">
+  <div class="section-pad">
+    <div class="container">
+      <div class="sec-head"><div class="sec-tag">📚 Courses</div><h2>All Courses & Subjects</h2><p>Comprehensive study material organized class-wise and exam-wise</p></div>
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab(this,'sub-board')">Bihar Board</button>
+        <button class="tab" onclick="switchTab(this,'sub-jee')">JEE Main / Advanced</button>
+        <button class="tab" onclick="switchTab(this,'sub-neet')">NEET UG</button>
+      </div>
+      <div id="sub-board" class="tab-content active">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.25rem;">
+          <div class="subject-card"><div class="sc-icon" style="background:rgba(124,58,237,0.1);">📗</div><div class="sc-title">Class 10 — Complete Course</div><div class="sc-sub">All 6 subjects · 680+ chapters · Hindi & English</div><div class="sc-stat">↗ Free Access</div></div>
+          <div class="subject-card"><div class="sc-icon" style="background:rgba(6,182,212,0.1);">📘</div><div class="sc-title">Class 12 Science — PCM</div><div class="sc-sub">Physics, Chemistry, Math — Board + JEE prep</div><div class="sc-stat">↗ Free Access</div></div>
+          <div class="subject-card"><div class="sc-icon" style="background:rgba(16,185,129,0.1);">📙</div><div class="sc-title">Class 12 Science — PCB</div><div class="sc-sub">Physics, Chemistry, Biology — Board + NEET prep</div><div class="sc-stat">↗ Free Access</div></div>
+          <div class="subject-card"><div class="sc-icon" style="background:rgba(245,158,11,0.1);">📒</div><div class="sc-title">Class 12 Arts</div><div class="sc-sub">History, Geography, Pol.Science, Economics</div><div class="sc-stat">↗ Free Access</div></div>
+        </div>
+      </div>
+      <div id="sub-jee" class="tab-content">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.25rem;">
+          <div class="subject-card"><div class="sc-icon" style="background:rgba(124,58,237,0.1);">⚛️</div><div class="sc-title">JEE Physics</div><div class="sc-sub">Mechanics, Optics, Modern Physics, Waves</div><div class="sc-stat">↗ 480+ Problems</div></div>
+          <div class="subject-card"><div class="sc-icon" style="background:rgba(6,182,212,0.1);">🧪</div><div class="sc-title">JEE Chemistry</div><div class="sc-sub">Organic, Inorganic, Physical, Named Reactions</div><div class="sc-stat">↗ 620+ Problems</div></div>
+          <div class="subject-card"><div class="sc-icon" style="background:rgba(16,185,129,0.1);">📐</div><div class="sc-title">JEE Mathematics</div><div class="sc-sub">Calculus, Algebra, Coordinate Geometry, PnC</div><div class="sc-stat">↗ 840+ Problems</div></div>
+        </div>
+      </div>
+      <div id="sub-neet" class="tab-content">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.25rem;">
+          <div class="subject-card"><div class="sc-icon" style="background:rgba(236,72,153,0.1);">🧬</div><div class="sc-title">NEET Biology</div><div class="sc-sub">Botany, Zoology, Human Physiology, Genetics</div><div class="sc-stat">↗ 920+ MCQs</div></div>
+          <div class="subject-card"><div class="sc-icon" style="background:rgba(124,58,237,0.1);">⚛️</div><div class="sc-title">NEET Physics</div><div class="sc-sub">Class 11 & 12 Physics for NEET</div><div class="sc-stat">↗ 480+ MCQs</div></div>
+          <div class="subject-card"><div class="sc-icon" style="background:rgba(6,182,212,0.1);">🧪</div><div class="sc-title">NEET Chemistry</div><div class="sc-sub">Complete Chemistry for NEET UG</div><div class="sc-stat">↗ 560+ MCQs</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ DASHBOARD PAGE ============================================================ -->
+<div id="dashboard" class="page">
+  <div class="section-pad">
+    <div class="container">
+      <div class="profile-header">
+        <div class="profile-avatar">S</div>
+        <div class="profile-info">
+          <div class="name">Sumit Kumar</div>
+          <div class="email">sumit@email.com · Patna, Bihar</div>
+          <div class="profile-badges">
+            <div class="badge-pill" style="background:rgba(245,158,11,0.15);color:var(--amber);border:1px solid rgba(245,158,11,0.3);">🔥 7-Day Streak</div>
+            <div class="badge-pill" style="background:rgba(124,58,237,0.15);color:var(--accent3);border:1px solid rgba(124,58,237,0.3);">⚡ JEE 2026</div>
+            <div class="badge-pill" style="background:rgba(16,185,129,0.15);color:var(--green);border:1px solid rgba(16,185,129,0.3);">✅ 100% Verified</div>
+            <div class="badge-pill" style="background:rgba(6,182,212,0.15);color:var(--cyan);border:1px solid rgba(6,182,212,0.3);">🥈 Silver Member</div>
+          </div>
+        </div>
+        <button class="btn btn-outline" style="margin-left:auto;">✏️ Edit Profile</button>
+      </div>
+
+      <!-- READINESS METER -->
+      <div class="readiness-wrap">
+        <div style="font-weight:700;margin-bottom:1rem;">📊 Exam Readiness Meter</div>
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;">
+          <div style="text-align:center;padding:1rem;background:var(--bg3);border-radius:12px;"><div style="font-size:1.75rem;font-weight:800;background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:var(--mono);">72%</div><div style="font-size:0.8rem;color:var(--text2);margin-top:2px;">Physics Ready</div></div>
+          <div style="text-align:center;padding:1rem;background:var(--bg3);border-radius:12px;"><div style="font-size:1.75rem;font-weight:800;background:var(--grad2);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:var(--mono);">58%</div><div style="font-size:0.8rem;color:var(--text2);margin-top:2px;">Chemistry Ready</div></div>
+          <div style="text-align:center;padding:1rem;background:var(--bg3);border-radius:12px;"><div style="font-size:1.75rem;font-weight:800;background:var(--grad3);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-family:var(--mono);">84%</div><div style="font-size:0.8rem;color:var(--text2);margin-top:2px;">Math Ready</div></div>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-card streak-card">
+          <div style="font-size:0.85rem;color:var(--text2);margin-bottom:0.5rem;">🔥 Current Streak</div>
+          <div class="streak-num">7 Days</div>
+          <div class="streak-dots" id="streakDots"></div>
+        </div>
+        <div class="dash-card"><div class="dash-label">Tests Completed</div><div class="dash-num" style="color:var(--cyan);">34</div><div class="dash-change up">↑ +3 this week</div></div>
+        <div class="dash-card"><div class="dash-label">Total XP Earned</div><div class="dash-num" style="color:var(--accent3);">1,240</div><div class="dash-change up">↑ +180 today</div></div>
+        <div class="dash-card"><div class="dash-label">Notes Bookmarked</div><div class="dash-num" style="color:var(--green);">28</div><div class="dash-change up">↑ +2 this week</div></div>
+        <div class="dash-card"><div class="dash-label">Hours Studied</div><div class="dash-num" style="color:var(--amber);">142</div><div class="dash-change up">↑ This month</div></div>
+        <div class="dash-card"><div class="dash-label">Current Rank</div><div class="dash-num" style="color:var(--pink);">#142</div><div class="dash-change up">↑ +18 this week</div></div>
+      </div>
+
+      <div style="margin-top:2rem;">
+        <div style="font-weight:700;font-size:1.1rem;margin-bottom:1rem;">🧠 Weakness Heatmap</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.75rem;">
+          <div style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.25);border-radius:10px;padding:0.75rem;"><div style="font-size:0.85rem;font-weight:700;color:var(--red);margin-bottom:2px;">Organic Chemistry 🔴</div><div style="font-size:0.78rem;color:var(--text2);">Needs immediate attention</div><div class="progress-bar" style="margin-top:0.5rem;"><div class="progress-fill" style="width:30%;background:var(--red)"></div></div></div>
+          <div style="background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);border-radius:10px;padding:0.75rem;"><div style="font-size:0.85rem;font-weight:700;color:var(--amber);margin-bottom:2px;">Integration 🟡</div><div style="font-size:0.78rem;color:var(--text2);">Practice more</div><div class="progress-bar" style="margin-top:0.5rem;"><div class="progress-fill" style="width:55%;background:var(--amber)"></div></div></div>
+          <div style="background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.25);border-radius:10px;padding:0.75rem;"><div style="font-size:0.85rem;font-weight:700;color:var(--green);margin-bottom:2px;">Mechanics 🟢</div><div style="font-size:0.78rem;color:var(--text2);">Strong area!</div><div class="progress-bar" style="margin-top:0.5rem;"><div class="progress-fill" style="width:82%;background:var(--green)"></div></div></div>
+          <div style="background:rgba(6,182,212,0.1);border:1px solid rgba(6,182,212,0.25);border-radius:10px;padding:0.75rem;"><div style="font-size:0.85rem;font-weight:700;color:var(--cyan);margin-bottom:2px;">Genetics 🔵</div><div style="font-size:0.78rem;color:var(--text2);">Doing well</div><div class="progress-bar" style="margin-top:0.5rem;"><div class="progress-fill" style="width:70%;background:var(--cyan)"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ ABOUT PAGE ============================================================ -->
+<div id="about" class="page">
+  <div class="section-pad">
+    <div class="container">
+      <div class="sec-head"><div class="sec-tag">ℹ️ About</div><h2>About StudyZone</h2><p>Built by students, for students. Our mission is to make quality education free and accessible for every Bihar student.</p></div>
+      <div class="features-grid" style="margin-bottom:3rem;">
+        <div class="feature-card"><div class="fc-top"><div class="fc-icon" style="background:rgba(124,58,237,0.12);">🎯</div><div class="fc-title">Our Mission</div></div><div class="fc-desc">To democratize education for Bihar Board, JEE & NEET students by providing world-class free resources, tools, and community support — so no student is left behind due to lack of resources.</div></div>
+        <div class="feature-card"><div class="fc-top"><div class="fc-icon" style="background:rgba(6,182,212,0.12);">👁</div><div class="fc-title">Our Vision</div></div><div class="fc-desc">To become the #1 study platform for every student in Bihar, and eventually all of India — creating millions of success stories through smart, accessible, AI-powered learning.</div></div>
+        <div class="feature-card"><div class="fc-top"><div class="fc-icon" style="background:rgba(16,185,129,0.12);">❤️</div><div class="fc-title">Made With Love</div></div><div class="fc-desc">StudyZone was started by a 17-year-old from Patna, Bihar, who wanted every student to have access to the best study resources — regardless of their financial background or location.</div></div>
+      </div>
+      <div class="sec-head"><div class="sec-tag">👥 Team</div><h2>Meet the Team</h2></div>
+      <div class="team-grid">
+        <div class="team-card"><div class="team-avatar">SZ</div><div class="team-name">StudyZone Founder</div><div class="team-role">Patna, Bihar · Age 17</div></div>
+        <div class="team-card"><div class="team-avatar">AK</div><div class="team-name">Arvind Kumar</div><div class="team-role">Content Lead · Physics</div></div>
+        <div class="team-card"><div class="team-avatar">PG</div><div class="team-name">Priya Gupta</div><div class="team-role">Chemistry Expert</div></div>
+        <div class="team-card"><div class="team-avatar">RS</div><div class="team-name">Rohit Singh</div><div class="team-role">Developer & Designer</div></div>
+        <div class="team-card"><div class="team-avatar">MD</div><div class="team-name">Manish Deo</div><div class="team-role">Math Content Creator</div></div>
+      </div>
+
+      <div style="margin-top:3rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;max-width:560px;margin-left:auto;margin-right:auto;">
+        <div style="font-weight:700;font-size:1.1rem;margin-bottom:1rem;">📬 Contact Us</div>
+        <div class="auth-form">
+          <input class="auth-input" placeholder="Your Name">
+          <input class="auth-input" placeholder="Your Email">
+          <input class="auth-input" placeholder="Subject">
+          <textarea class="auth-input" placeholder="Your message..." style="min-height:100px;resize:vertical;"></textarea>
+          <button class="auth-submit" onclick="sendContact()">Send Message 🚀</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ FOOTER ============================================================ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="nav-logo" href="#" onclick="showPage('home')" style="display:inline-flex;margin-bottom:0.75rem;text-decoration:none;">
+        <div class="nav-logo-icon">SZ</div>
+        <span class="nav-logo-text" style="margin-left:10px;">StudyZone</span>
+      </a>
+      <p class="desc">Bihar's #1 free study platform for Bihar Board, JEE & NEET students. Quality education for everyone.</p>
+      <div style="margin-top:1rem;display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <span class="chip" style="font-size:0.72rem;">🇮🇳 Made in Bihar</span>
+        <span class="chip" style="font-size:0.72rem;">🆓 100% Free</span>
+        <span class="chip" style="font-size:0.72rem;">🤖 AI Powered</span>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Study</h4>
+      <a href="#" onclick="showPage('notes')">Notes & PDFs</a>
+      <a href="#" onclick="showPage('pyq')">Previous Year Questions</a>
+      <a href="#" onclick="showPage('tests')">Mock Tests</a>
+      <a href="#" onclick="showPage('notes')">Formula Sheets</a>
+      <a href="#" onclick="showPage('notes')">Flashcards</a>
+    </div>
+    <div class="footer-col">
+      <h4>Tools</h4>
+      <a href="#" onclick="showPage('planner')">Study Planner</a>
+      <a href="#" onclick="showPage('planner')">Pomodoro Timer</a>
+      <a href="#" onclick="openRankPredictor()">Rank Predictor</a>
+      <a href="#" onclick="showPage('dashboard')">Dashboard</a>
+      <a href="#" onclick="showPage('community')">Doubt Solver</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#" onclick="showPage('about')">About Us</a>
+      <a href="#" onclick="showPage('blog')">Blog</a>
+      <a href="#" onclick="showPage('about')">Contact</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 StudyZone · Built with ❤️ in Patna, Bihar</p>
+    <div class="social-links">
+      <div class="social-link" title="YouTube">▶</div>
+      <div class="social-link" title="Instagram">📸</div>
+      <div class="social-link" title="Telegram">✈️</div>
+      <div class="social-link" title="Twitter">🐦</div>
+      <div class="social-link" title="WhatsApp">💬</div>
+    </div>
+  </div>
+</footer>
+
+<!-- QUIZ MODAL -->
+<div class="quiz-modal" id="quizModal">
+  <div class="quiz-box">
+    <div class="quiz-header">
+      <div class="quiz-title">✏️ Daily Chemistry Quiz</div>
+      <div class="quiz-timer" id="quizTimerDisp">⏱ 09:59</div>
+      <div class="quiz-close" onclick="closeQuiz()">✕</div>
+    </div>
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgress" style="width:20%"></div></div>
+    <div class="question-num" id="qNum">Question 1 of 5</div>
+    <div class="question-text" id="qText">What is the hybridization of carbon in graphite?</div>
+    <div class="options" id="qOptions">
+      <div class="option" onclick="selectOpt(this,'A')"><span class="opt-label">A</span>sp³</div>
+      <div class="option" onclick="selectOpt(this,'B')"><span class="opt-label">B</span>sp²</div>
+      <div class="option" onclick="selectOpt(this,'C')"><span class="opt-label">C</span>sp</div>
+      <div class="option" onclick="selectOpt(this,'D')"><span class="opt-label">D</span>sp³d</div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn btn-outline" id="quizPrevBtn" onclick="prevQ()">← Previous</button>
+      <button class="btn btn-primary" onclick="nextQ()" id="quizNextBtn">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- AI CHATBOT -->
+<button class="chatbot-fab" onclick="toggleChat()" title="AI Study Assistant">🤖</button>
+<div class="chatbot-panel" id="chatPanel">
+  <div class="chat-header">
+    <div class="chat-ai-dot"></div>
+    <div class="chat-title">AI Study Assistant</div>
+    <div class="chat-close" onclick="toggleChat()">✕</div>
+  </div>
+  <div class="chat-msgs" id="chatMsgs">
+    <div class="chat-bubble ai">👋 Hi! I'm your AI Study Assistant. Ask me any doubt about Physics, Chemistry, Math, or Biology!</div>
+    <div class="chat-bubble ai">You can ask things like:<br>• "Explain Newton's 3rd Law"<br>• "How to solve quadratic equations?"<br>• "What is DNA replication?"</div>
+  </div>
+  <div class="chat-input-row">
+    <input class="chat-input" id="chatInput" placeholder="Ask your doubt..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="chat-send" onclick="sendChat()">➤</button>
+  </div>
+</div>
+
+<!-- AUTH MODAL -->
+<div class="auth-overlay" id="authOverlay" onclick="closeAuthOutside(event)">
+  <div class="auth-box">
+    <div class="auth-close" onclick="closeAuth()">✕</div>
+    <div style="text-align:center;margin-bottom:1.25rem;"><div style="font-size:2.5rem;">📚</div></div>
+    <div class="auth-title" id="authTitle">Welcome Back!</div>
+    <div class="auth-sub" id="authSub">Log in to your StudyZone account</div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab" onclick="authSwitch('login')">Log In</button>
+      <button class="auth-tab" id="signupTab" onclick="authSwitch('signup')">Sign Up</button>
+    </div>
+    <div id="loginForm" class="auth-form">
+      <input class="auth-input" type="email" placeholder="Email address">
+      <input class="auth-input" type="password" placeholder="Password">
+      <div style="display:flex;justify-content:flex-end;"><a href="#" style="font-size:0.82rem;color:var(--accent3);text-decoration:none;">Forgot password?</a></div>
+      <button class="auth-submit" onclick="doLogin()">Log In →</button>
+      <div class="auth-divider">or continue with</div>
+      <div class="social-btns">
+        <button class="social-btn">G Google</button>
+        <button class="social-btn">📱 Phone</button>
+      </div>
+    </div>
+    <div id="signupForm" class="auth-form" style="display:none;">
+      <input class="auth-input" type="text" placeholder="Full Name">
+      <input class="auth-input" type="email" placeholder="Email address">
+      <input class="auth-input" type="tel" placeholder="Phone Number">
+      <select class="auth-input" style="cursor:pointer;"><option>Select Your Exam</option><option>JEE Main / Advanced</option><option>NEET</option><option>Bihar Board Class 10</option><option>Bihar Board Class 12</option></select>
+      <input class="auth-input" type="password" placeholder="Create Password">
+      <button class="auth-submit" onclick="doSignup()">Create Free Account 🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENT POPUP -->
+<div class="badge-popup" id="badgePopup">
+  <div style="font-size:2rem;" id="badgeIcon">🏆</div>
+  <div><div style="font-weight:700;" id="badgeTitle">Achievement Unlocked!</div><div style="font-size:0.82rem;color:var(--text2);" id="badgeDesc">You're on fire!</div></div>
+</div>
+
+<script>
+// ===================== PARTICLES =====================
+(function(){
+  const c=document.getElementById('particles');
+  for(let i=0;i<25;i++){
+    const p=document.createElement('div');
+    p.className='particle';
+    const s=Math.random()*4+2;
+    p.style.cssText=`width:${s}px;height:${s}px;background:rgba(${Math.random()>0.5?'124,58,237':'6,182,212'},${Math.random()*0.4+0.1});left:${Math.random()*100}%;animation-duration:${Math.random()*15+10}s;animation-delay:${Math.random()*10}s;`;
+    c.appendChild(p);
+  }
+})();
+
+// ===================== THEME =====================
+function toggleTheme(){
+  const t=document.documentElement.getAttribute('data-theme');
+  document.documentElement.setAttribute('data-theme',t==='dark'?'light':'dark');
+  document.getElementById('themeToggle').textContent=t==='dark'?'🌙':'☀️';
+}
+
+// ===================== PAGE NAVIGATION =====================
+function showPage(p){
+  document.querySelectorAll('.page').forEach(pg=>pg.classList.remove('active'));
+  const target=document.getElementById(p);
+  if(target)target.classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>{a.classList.remove('active');if(a.id==='nav-'+p)a.classList.add('active');});
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('.tab-content').forEach(t=>{if(!t.classList.contains('active')&&t.parentElement===target){}});
+}
+
+// ===================== MOBILE NAV =====================
+function toggleMobileNav(){document.getElementById('mobileNav').classList.toggle('open');}
+function closeMobileNav(){document.getElementById('mobileNav').classList.remove('open');}
+
+// ===================== COUNTDOWN TIMERS =====================
+function updateCountdown(targetDate,prefix){
+  const now=new Date(), diff=targetDate-now;
+  if(diff<=0){document.getElementById(prefix+'-days').textContent='00';return;}
+  const d=Math.floor(diff/864e5), h=Math.floor((diff%864e5)/36e5), m=Math.floor((diff%36e5)/6e4), s=Math.floor((diff%6e4)/1e3);
+  document.getElementById(prefix+'-days').textContent=String(d).padStart(2,'0');
+  document.getElementById(prefix+'-hrs').textContent=String(h).padStart(2,'0');
+  document.getElementById(prefix+'-min').textContent=String(m).padStart(2,'0');
+  document.getElementById(prefix+'-sec').textContent=String(s).padStart(2,'0');
+}
+setInterval(function(){
+  updateCountdown(new Date('2026-02-01'),'bd');
+  updateCountdown(new Date('2026-01-15'),'jee');
+  updateCountdown(new Date('2026-05-03'),'neet');
+},1000);
+updateCountdown(new Date('2026-02-01'),'bd');
+updateCountdown(new Date('2026-01-15'),'jee');
+updateCountdown(new Date('2026-05-03'),'neet');
+
+// ===================== STATS COUNTER =====================
+function animateNum(id,target,suffix=''){
+  const el=document.getElementById(id);let c=0;
+  const step=target/60, t=setInterval(()=>{c+=step;if(c>=target){c=target;clearInterval(t);}el.textContent=Math.round(c).toLocaleString()+suffix;},25);
+}
+setTimeout(()=>{animateNum('stat1',48000,'+');animateNum('stat2',12400,'+');animateNum('stat3',8200,'+');animateNum('stat4',2400,'+');},800);
+
+// ===================== TABS =====================
+function switchTab(btn,id){
+  const tabs=btn.parentElement.querySelectorAll('.tab');
+  tabs.forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  const contents=btn.parentElement.nextElementSibling;
+  let el=btn.parentElement.nextElementSibling;
+  while(el){
+    if(el.classList.contains('tab-content')){el.classList.remove('active');el=el.nextElementSibling;}else break;
+  }
+  const target=document.getElementById(id);
+  if(target)target.classList.add('active');
+}
+
+// Fix switchTab to work across pages
+function switchTab(btn,id){
+  const parent=btn.parentElement;
+  parent.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(t=>{
+    if(document.getElementById(id)===t)t.classList.add('active');
+    else if(t.id!==id&&parent.closest('.page')===t.closest('.page'))t.classList.remove('active');
+  });
+}
+
+// ===================== FILTER TAGS =====================
+function filterTag(el){
+  el.parentElement.querySelectorAll('.filter-tag').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ===================== QUIZ =====================
+const quizData=[
+  {q:"What is the hybridization of carbon in graphite?",opts:["sp³","sp²","sp","sp³d"],ans:"B"},
+  {q:"Which law states that equal volumes of gases at the same temperature and pressure contain equal number of molecules?",opts:["Boyle's Law","Charles's Law","Avogadro's Law","Dalton's Law"],ans:"C"},
+  {q:"The pH of a neutral solution at 25°C is:",opts:["0","14","7","1"],ans:"C"},
+  {q:"Which of these is a noble gas?",opts:["Oxygen","Nitrogen","Argon","Chlorine"],ans:"C"},
+  {q:"Atomic number of Carbon is:",opts:["6","8","12","4"],ans:"A"}
+];
+let currentQ=0,selectedAnswers={},quizTimer,quizSeconds=599;
+function openQuiz(){
+  document.getElementById('quizModal').style.display='flex';
+  currentQ=0;loadQ();
+  quizSeconds=599;clearInterval(quizTimer);
+  quizTimer=setInterval(function(){
+    quizSeconds--;
+    if(quizSeconds<=0){clearInterval(quizTimer);endQuiz();return;}
+    const m=Math.floor(quizSeconds/60),s=quizSeconds%60;
+    document.getElementById('quizTimerDisp').textContent=`⏱ ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  },1000);
+}
+function closeQuiz(){document.getElementById('quizModal').style.display='none';clearInterval(quizTimer);}
+function loadQ(){
+  const d=quizData[currentQ];
+  document.getElementById('qNum').textContent=`Question ${currentQ+1} of ${quizData.length}`;
+  document.getElementById('qText').textContent=d.q;
+  document.getElementById('quizProgress').style.width=((currentQ+1)/quizData.length*100)+'%';
+  const opts=document.getElementById('qOptions');
+  opts.innerHTML=d.opts.map((o,i)=>{
+    const l=['A','B','C','D'][i];
+    const sel=selectedAnswers[currentQ]===l?'selected':'';
+    return `<div class="option ${sel}" onclick="selectOpt(this,'${l}')"><span class="opt-label">${l}</span>${o}</div>`;
+  }).join('');
+}
+function selectOpt(el,l){
+  document.querySelectorAll('.option').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedAnswers[currentQ]=l;
+}
+function nextQ(){
+  if(currentQ<quizData.length-1){currentQ++;loadQ();}
+  else endQuiz();
+}
+function prevQ(){if(currentQ>0){currentQ--;loadQ();}}
+function endQuiz(){
+  clearInterval(quizTimer);
+  let score=0;
+  Object.keys(selectedAnswers).forEach(k=>{if(selectedAnswers[k]===quizData[k].ans)score++;});
+  document.getElementById('quizModal').style.display='none';
+  showAchievement(score>=4?'🏆':'🎯',score>=4?'Quiz Master!':'Quiz Complete!',`You scored ${score}/${quizData.length}!`);
+  if(score>=4)launchConfetti();
+}
+
+// ===================== ACHIEVEMENT =====================
+function showAchievement(icon,title,desc){
+  const p=document.getElementById('badgePopup');
+  document.getElementById('badgeIcon').textContent=icon;
+  document.getElementById('badgeTitle').textContent=title;
+  document.getElementById('badgeDesc').textContent=desc;
+  p.style.display='flex';
+  setTimeout(()=>p.style.display='none',4000);
+}
+
+// ===================== CONFETTI =====================
+function launchConfetti(){
+  for(let i=0;i<60;i++){
+    const c=document.createElement('div');
+    const colors=['#7c3aed','#ec4899','#06b6d4','#10b981','#f59e0b'];
+    c.style.cssText=`position:fixed;top:-10px;left:${Math.random()*100}%;width:${Math.random()*8+4}px;height:${Math.random()*8+4}px;background:${colors[Math.floor(Math.random()*colors.length)]};border-radius:${Math.random()>0.5?'50%':'2px'};animation:confettiFall ${Math.random()*2+2}s ease forwards;z-index:9999;`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4000);
+  }
+}
+
+// ===================== POMODORO =====================
+let pomRunning=false,pomInterval,pomTimeLeft=25*60,pomDuration=25*60;
+function togglePomodoro(){
+  pomRunning=!pomRunning;
+  document.getElementById('pomBtn').textContent=pomRunning?'⏸':'▶';
+  document.getElementById('pomRing').classList.toggle('paused',!pomRunning);
+  if(pomRunning){
+    pomInterval=setInterval(function(){
+      pomTimeLeft--;
+      if(pomTimeLeft<=0){clearInterval(pomInterval);pomRunning=false;document.getElementById('pomBtn').textContent='▶';showAchievement('🍅','Pomodoro Done!','Take a well-deserved break!');}
+      const m=Math.floor(pomTimeLeft/60),s=pomTimeLeft%60;
+      document.getElementById('pomTime').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    },1000);
+  }else clearInterval(pomInterval);
+}
+function resetPomodoro(){clearInterval(pomInterval);pomRunning=false;pomTimeLeft=pomDuration;document.getElementById('pomBtn').textContent='▶';document.getElementById('pomRing').classList.add('paused');const m=Math.floor(pomTimeLeft/60);document.getElementById('pomTime').textContent=`${String(m).padStart(2,'0')}:00`;}
+function skipPomodoro(){clearInterval(pomInterval);pomRunning=false;pomTimeLeft=0;document.getElementById('pomTime').textContent='00:00';}
+function setPomMode(mins,label){pomDuration=mins*60;pomTimeLeft=pomDuration;clearInterval(pomInterval);pomRunning=false;document.getElementById('pomBtn').textContent='▶';document.getElementById('pomRing').classList.add('paused');document.getElementById('pomMode').textContent=label;document.getElementById('pomTime').textContent=`${String(mins).padStart(2,'0')}:00`;}
+
+// ===================== TASKS =====================
+function toggleTask(el){
+  el.classList.toggle('done');
+  const t=el.nextElementSibling;
+  if(el.classList.contains('done')){t.classList.add('done');}else{t.classList.remove('done');}
+}
+function addTask(){
+  const inp=document.getElementById('newTask');
+  const txt=inp.value.trim();if(!txt)return;
+  const item=document.createElement('div');
+  item.className='task-item';
+  item.innerHTML=`<div class="task-check" onclick="toggleTask(this)">✓</div><div class="task-text">${txt}</div>`;
+  document.getElementById('taskList').appendChild(item);
+  inp.value='';
+}
+
+// ===================== FLASHCARDS =====================
+const flashcards=[
+  {q:"What is Newton's First Law of Motion?",a:"An object at rest stays at rest, and an object in motion stays in motion unless acted upon by an external force."},
+  {q:"What is the formula for Gravitational Force?",a:"F = GMm/r² (where G=6.674×10⁻¹¹ N·m²/kg²)"},
+  {q:"What is Avogadro's Number?",a:"6.022 × 10²³ particles per mole"},
+  {q:"What is the Quadratic Formula?",a:"x = (−b ± √(b²−4ac)) / 2a"},
+  {q:"Define Osmosis",a:"The movement of water molecules from a region of lower solute concentration to higher solute concentration through a semipermeable membrane."},
+  {q:"What is Ohm's Law?",a:"V = IR (Voltage = Current × Resistance)"}
+];
+let currentCard=0,cardFlipped=false;
+function flipCard(){cardFlipped=!cardFlipped;document.getElementById('flashcardInner').classList.toggle('flipped',cardFlipped);}
+function loadCard(){cardFlipped=false;document.getElementById('flashcardInner').classList.remove('flipped');document.getElementById('flashQ').textContent=flashcards[currentCard].q;document.getElementById('flashA').textContent=flashcards[currentCard].a;document.getElementById('cardNum').textContent=`Card ${currentCard+1} / ${flashcards.length}`;}
+function nextCard(){currentCard=(currentCard+1)%flashcards.length;loadCard();}
+function prevCard(){currentCard=(currentCard-1+flashcards.length)%flashcards.length;loadCard();}
+function shuffleCards(){for(let i=flashcards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[flashcards[i],flashcards[j]]=[flashcards[j],flashcards[i]];}currentCard=0;loadCard();}
+
+// ===================== MOTIVATIONAL QUOTES =====================
+const quotes=[
+  {e:"💪",t:'"Success is not final, failure is not fatal. It is the courage to continue that counts."',a:"— Winston Churchill"},
+  {e:"🔥",t:'"Hard work beats talent when talent doesn\'t work hard."',a:"— Tim Notke"},
+  {e:"🌟",t:'"The secret of getting ahead is getting started."',a:"— Mark Twain"},
+  {e:"🚀",t:'"Don\'t watch the clock; do what it does. Keep going."',a:"— Sam Levenson"},
+  {e:"🏆",t:'"Your future is created by what you do today, not tomorrow."',a:"— Robert Kiyosaki"}
+];
+let currentQuote=0;
+function setQuote(i){
+  currentQuote=i;
+  document.getElementById('quoteEmoji').textContent=quotes[i].e;
+  document.getElementById('quoteText').textContent=quotes[i].t;
+  document.getElementById('quoteAuthor').textContent=quotes[i].a;
+  document.querySelectorAll('.q-dot').forEach((d,idx)=>d.classList.toggle('active',idx===i));
+}
+setInterval(()=>setQuote((currentQuote+1)%quotes.length),5000);
+
+// ===================== RANK PREDICTOR =====================
+function predictRank(){
+  const marks=parseInt(document.getElementById('predMarks').value)||150;
+  let min=Math.max(1000,300000-marks*1800), max=min+8000;
+  document.getElementById('rankNum').textContent=`${min.toLocaleString()} – ${max.toLocaleString()}`;
+  const r=document.getElementById('rankResult');
+  r.style.display='block';
+  r.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function openRankPredictor(){showPage('planner');setTimeout(()=>document.querySelector('.rank-pred').scrollIntoView({behavior:'smooth'}),300);}
+
+// ===================== AI CHATBOT =====================
+const chatAnswers={
+  'newton':"Newton's 3rd Law states: For every action, there is an equal and opposite reaction. Example: When you push a wall, the wall pushes back with equal force!",
+  'quadratic':"To solve ax² + bx + c = 0, use the formula: x = (−b ± √(b²−4ac)) / 2a. First find the discriminant (b²−4ac) to determine the nature of roots.",
+  'photosynthesis':"Photosynthesis: 6CO₂ + 6H₂O + light energy → C₆H₁₂O₆ + 6O₂. It occurs in chloroplasts using chlorophyll pigment.",
+  'dna':"DNA Replication: The double helix unwinds, each strand acts as a template, and DNA polymerase adds complementary nucleotides. It's semi-conservative.",
+  'integration':"For integration, identify the method: Direct formula, substitution (u-sub), integration by parts (∫u dv = uv − ∫v du), or partial fractions.",
+  'molarity':"Molarity (M) = Moles of solute / Volume of solution in litres. Example: 2 moles in 500mL = 4M solution.",
+  'default':"Great question! For detailed step-by-step explanation, try studying the related chapter notes or ask in the community forum. Keep studying! 📚"
+};
+function toggleChat(){document.getElementById('chatPanel').classList.toggle('open');}
+function sendChat(){
+  const inp=document.getElementById('chatInput');
+  const msg=inp.value.trim();if(!msg)return;
+  addChatBubble(msg,'user');
+  inp.value='';
+  setTimeout(()=>{
+    const key=Object.keys(chatAnswers).find(k=>msg.toLowerCase().includes(k))||'default';
+    addChatBubble(chatAnswers[key],'ai');
+  },800);
+}
+function addChatBubble(text,type){
+  const d=document.createElement('div');
+  d.className=`chat-bubble ${type}`;
+  d.textContent=text;
+  const msgs=document.getElementById('chatMsgs');
+  msgs.appendChild(d);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+
+// ===================== AUTH =====================
+function openAuth(mode){
+  document.getElementById('authOverlay').style.display='flex';
+  authSwitch(mode);
+}
+function closeAuth(){document.getElementById('authOverlay').style.display='none';}
+function closeAuthOutside(e){if(e.target===document.getElementById('authOverlay'))closeAuth();}
+function authSwitch(m){
+  document.getElementById('loginTab').classList.toggle('active',m==='login');
+  document.getElementById('signupTab').classList.toggle('active',m==='signup');
+  document.getElementById('loginForm').style.display=m==='login'?'flex':'none';
+  document.getElementById('signupForm').style.display=m==='signup'?'flex':'none';
+  document.getElementById('authTitle').textContent=m==='login'?'Welcome Back!':'Join StudyZone Free!';
+  document.getElementById('authSub').textContent=m==='login'?'Log in to continue your journey':'Start your success journey today';
+}
+function doLogin(){closeAuth();showAchievement('👋','Welcome Back!','Logged in successfully!');showPage('dashboard');}
+function doSignup(){closeAuth();launchConfetti();showAchievement('🎉','Account Created!','Welcome to StudyZone! Let\'s start studying!');showPage('dashboard');}
+
+// ===================== MISC FUNCTIONS =====================
+function doSearch(){const q=document.getElementById('heroSearch').value;if(q){showPage('notes');showAchievement('🔍','Searching...',`Results for "${q}"`);}  }
+function downloadNote(){showAchievement('⬇️','Download Started!','Your PDF is being downloaded!');}
+function showAnswer(btn){btn.textContent='✅ Answer: B (sp²)';btn.style.color='var(--green)';}
+function filterPYQ(){}
+function askDoubt(){showAchievement('💬','Posting Doubt...','Sign in to post your doubt!');}
+function newPost(){showAchievement('✏️','New Post','Sign in to create a post!');}
+function postWall(){showAchievement('🌟','Posted!','Your message is on the Motivation Wall!');}
+function sendContact(){showAchievement('📬','Message Sent!','We\'ll get back to you within 24 hours!');}
+function subscribeNewsletter(){showAchievement('📬','Subscribed!','You\'ll receive daily updates!');}
+function showNotif(){showAchievement('🔔','Notifications','📢 Bihar Board Result Date Announced! 🎉 You have 3 new achievements!');}
+function openFlashcards(){showPage('notes');setTimeout(()=>{document.querySelectorAll('#notes .tab')[3].click();},200);}
+
+// ===================== STREAK DOTS =====================
+(function(){
+  const c=document.getElementById('streakDots');
+  if(!c)return;
+  for(let i=0;i<21;i++){
+    const d=document.createElement('div');
+    d.className='streak-dot '+(i<7?'sd-done':'sd-empty');
+    c.appendChild(d);
+  }
+})();
+
+// ===================== SCROLL REVEAL =====================
+const observer=new IntersectionObserver((entries)=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ===================== DAILY TIMER =====================
+let dt=599;
+setInterval(function(){
+  dt--;if(dt<0)dt=599;
+  const m=Math.floor(dt/60),s=dt%60;
+  const el=document.getElementById('dailyTimer');
+  if(el)el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+},1000);
+
+// ===================== NAVBAR SCROLL EFFECT =====================
+window.addEventListener('scroll',function(){
+  const nav=document.getElementById('navbar');
+  if(window.scrollY>50){nav.style.boxShadow='0 4px 30px rgba(0,0,0,0.3)';}
+  else{nav.style.boxShadow='none';}
+});
+
+// ===================== SHOW DASHBOARD ON NAV =====================
+document.querySelector('.nav-right .btn-outline').addEventListener('click',function(){});
+
+// Show profile link
+const profileLink=document.createElement('a');
+profileLink.href='#';profileLink.textContent='Dashboard';profileLink.onclick=function(){showPage('dashboard');return false;};
+document.querySelector('.nav-links').appendChild(profileLink);
+</script>
+</body>
+</html>
